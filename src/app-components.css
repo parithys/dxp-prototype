@@ -1149,8 +1149,21 @@
   .line-value {
     @apply block text-fg font-medium truncate;
   }
-  .pill-option {
-    @apply px-3 py-1.5 rounded-[var(--radius-pill)] border text-[length:var(--fs-body)];
+  /* A date field kept only for its calendar: the field itself is not shown (zero height, invisible) while its calendar opens as usual under the button that drives it, aligned to the right. */
+  .date-picker-proxy [class*="field-wrap"],
+  .date-picker-proxy label {
+    @apply h-0 overflow-hidden opacity-0 pointer-events-none border-0;
+  }
+  .date-picker-proxy-field {
+    @apply absolute right-0 top-full w-72 h-0;
+  }
+  /* The hidden field takes no room, so its calendar opens right under the button. */
+  .date-picker-proxy-field > div {
+    @apply h-0;
+  }
+  /* The Earliest chip is a button: the soft chip with a hover wash. */
+  .chip-action {
+    @apply cursor-pointer transition-colors hover:bg-[var(--field-card-hover-bg)] focus-visible:shadow-[var(--focus-ring)] focus:outline-none;
   }
   .calendar-grid {
     @apply grid grid-cols-4 sm:grid-cols-7 gap-3;

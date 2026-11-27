@@ -1,3 +1,4 @@
+import { demoSlotTaken } from '../../data/synthetic/demoSlotAvailability';
 import { isWorkingDay } from '../../data/portInRules';
 
 // The rules of the installation Appointment Booking, apart from how it is drawn.
@@ -106,7 +107,8 @@ export const slotLabel = (slot: string) => slot.replace('-', ' - ');
 export const bookedIn = (existing: BookedAppointment[], cluster: string, date: string, slot: string) =>
   existing.filter((a) => a.cluster === cluster && a.appointmentDate === date && a.timeSlot === slot).length;
 
-export const isSlotFull = (existing: BookedAppointment[], cluster: string, date: string, slot: string) => bookedIn(existing, cluster, date, slot) >= SLOT_CAPACITY;
+export const isSlotFull = (existing: BookedAppointment[], cluster: string, date: string, slot: string) =>
+  bookedIn(existing, cluster, date, slot) >= SLOT_CAPACITY || demoSlotTaken(cluster, date, slot, TIME_SLOTS.indexOf(slot));
 
 /** How many of the day's time slots can still be booked in the cluster. */
 export const bookableSlots = (existing: BookedAppointment[], cluster: string, date: string) =>
