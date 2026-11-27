@@ -323,9 +323,10 @@ export function ServiceAvailability() {
     action = <Button size="lg" disabled>Order In Progress For This KID</Button>;
   } else if (result && (proceed === 'fibre' || proceed === 'fwa')) {
     const startAction = startTarget ? (
-      <Link to={startTarget.to} state={startTarget.state} className="btn btn-primary btn-lg">
-        Continue
-        <Icon path={ARROW_RIGHT} className="size-5" />
+      // Beside Activate Now it is the quieter, left-hand choice; on its own (Activate Now not offered) it is the way on.
+      <Link to={startTarget.to} state={startTarget.state} className={`btn btn-lg ${canActivate ? 'btn-secondary' : 'btn-primary'}`}>
+        Activate Later
+        {!canActivate && <Icon path={ARROW_RIGHT} className="size-5" />}
       </Link>
     ) : (
       <Button size="lg" disabled>{!start ? 'Not available' : !allowed ? 'Not available to your role' : proceed === 'fwa' ? 'Select a 5G Home type first' : 'Select a unit first'}</Button>
@@ -679,8 +680,13 @@ export function ServiceAvailability() {
               </Button>
             ) : <span />}
             <div className="cluster gap-3">
-              {canActivate && <Button size="lg" variant="secondary" onClick={activate}>Activate Now</Button>}
               {action}
+              {canActivate && (
+                <Button size="lg" onClick={activate}>
+                  Activate Now
+                  <Icon path={ARROW_RIGHT} className="size-5" />
+                </Button>
+              )}
             </div>
           </div>
         </div>

@@ -3,6 +3,7 @@ import { simTypeStep, addressSummary, billingStep, cafSignatureStep, checkoutSum
 import { InstallationAddressForm, InstallationAddressStep, NumberDevicesStep } from './FixedStepViews';
 import { DeviceScanPanel } from './DeviceScan';
 import { isDeviceScanComplete, scansInJourney, serviceTypeOfOrder, validatedDevices } from './activationMode';
+import { ActivateLaterAction } from './ActivateLaterAction';
 import { isFixedNumberAutoAllocated, isFwaService, type IndoorUnitDetails } from './fixedActivationModel';
 import { billingAddressLine, type BillingAddressFields } from '../../../engines/billingAddress';
 import type { GuidedContactValue } from '../../../components/patterns/guidedContactModel';
@@ -16,7 +17,7 @@ import {
   type FixedInstallationValue,
   type FixedDevice,
 } from './fixedActivationModel';
-import { type SummaryField, type WizardStep } from 'dxp-ui';
+import { Button, CHEVRON_RIGHT, Icon, type SummaryField, type WizardStep } from 'dxp-ui';
 
 type Values = Record<string, unknown>;
 const at = (v: Values, ...path: string[]): unknown => path.reduce<unknown>((o, k) => (o && typeof o === 'object' ? (o as Values)[k] : undefined), v);
@@ -128,6 +129,16 @@ export function deviceScanStep(): WizardStep {
     summary: [{ key: 'devices', label: 'Devices', type: 'text', optional: true, value: (v) => validatedDevices(v).map(({ row, device }) => `${row.label.replace(' Serial Number', '')} ${device.serial}`).join(', ') || undefined }],
     skip: (values) => !scansInJourney(values) || serviceTypeOfOrder(values) !== 'fiber',
     render: ({ values, setValue }) => <DeviceScanPanel values={values} setValue={setValue} />,
+    // Activate Later (the order goes the Field Engineer way) beside Activate Now (the scanned device is in the cart: carry on), in place of the standard Continue.
+    primaryAction: ({ values, setValue, goNext }) => (
+      <div className="row">
+        <ActivateLaterAction setValue={setValue} goNext={goNext} />
+        <Button disabled={!isDeviceScanComplete(values)} onClick={goNext}>
+          Activate Now
+          <Icon path={CHEVRON_RIGHT} className="size-4" />
+        </Button>
+      </div>
+    ),
     isValid: (values) => isDeviceScanComplete(values),
   };
 }
