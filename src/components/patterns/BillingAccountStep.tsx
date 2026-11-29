@@ -393,10 +393,8 @@ export function BillingAccountStep({
                     <HomeBillingAddress
                       installation={homeBillingAddress.installation}
                       same={newAccount.sameAsInstallation}
-                      given={newAccount.billingAddress}
-                      canEdit={canEditAddress}
                       existing={existingAddress}
-                      onChange={(next) => setNewAccount({ sameAsInstallation: next.same, billingAddress: next.given })}
+                      onChange={(next) => setNewAccount({ sameAsInstallation: next.same, billingAddress: undefined })}
                     />
                   )}
                   <dl className="text-[length:var(--fs-body)]">

@@ -52,12 +52,12 @@ test('the home billing options are opt-in: Postpaid and Prepaid still pass Billi
   for (const f of ['src/modules/new-connection/postpaidSteps.tsx', 'src/modules/mobile-prepaid/screens/prepaidSteps.tsx']) assert.doesNotMatch(fs.readFileSync(f, 'utf8'), /homeBillingAddress/, f);
 });
 
-test('the checkbox is labelled and ticked by default; unticking opens the address fields', () => {
+test('the checkbox is labelled and ticked by default; there is no manual address entry', () => {
   const view = fs.readFileSync('src/capabilities/Billing/HomeBillingAddress.tsx', 'utf8');
   assert.match(view, /Same as Installation Address/);
-  assert.match(view, /const ticked = existing \? same === true : same !== false;/, 'no account on file: ticked; an account on file: unticked');
-  assert.match(view, /disabled=\{!existing && !canEdit\}/);
-  for (const l of ['Zone Number', 'Street Number', 'Building Number', 'Unit Number / Apartment Number / Flat Number', 'Floor', 'PO Number', 'City', 'Country', 'Address Description']) assert.match(view, new RegExp(`label="${l.replace(/[/]/g, '\\/')}"`), l);
+  assert.match(view, /const ticked = existing \? same === true : true;/, 'no account on file: ticked; an account on file: unticked');
+  assert.match(view, /disabled=\{!existing\}/);
+  assert.doesNotMatch(view, /<Input|<Textarea|<Select/, 'the Billing Address is never typed on this page');
 });
 
 test('a home account\'s own billing address (the box unticked) needs its zone, street, building and unit before Continue', () => {
