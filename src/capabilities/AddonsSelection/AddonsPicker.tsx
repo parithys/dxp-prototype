@@ -501,7 +501,7 @@ export function AddonsPicker({ selectedIds, onChange, selectedBilling = {}, sele
                   </div>
                 )}
                 {options.length > 1 && !(homeTabs && listed.termOptions) && (
-                  <div className={homeTabs ? 'divider-top option-row-aside' : 'divider-top p-3'}>
+                  <div className="divider-top option-row-aside">
                     <OptionToggle
                       label={`Billing frequency for ${a.description ?? a.name}`}
                       items={priced.billingOptions!.map((option) => ({
