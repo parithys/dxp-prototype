@@ -10,6 +10,7 @@ import {
   TIME_SLOTS,
   addDaysIso,
   DATE_STRIP_STEP,
+  bookableSlots,
   bookableDays,
   stripWindow,
   isDayFull,
@@ -162,7 +163,8 @@ export function AppointmentBookingStep({ value, onChange }: AppointmentBookingSt
                 {selected && !full && <SelectedTick />}
                 <span className={`block ${full ? 'text-muted' : 'text-secondary'}`}>{weekdayShort(d)}</span>
                 <span className={`block title title-xl ${full ? 'text-muted' : ''}`}>{dayOfMonth(d)}</span>
-                {full && <span className="block caption-muted">Not Available</span>}
+                {/* What the date still has: the number of free slots (never a technician count); a date with none reads Not Available. */}
+                {full ? <span className="block caption-muted">Not Available</span> : cluster && <span className="block caption-muted">{bookableSlots(existing, cluster, d)} {bookableSlots(existing, cluster, d) === 1 ? 'slot' : 'slots'}</span>}
               </button>
             );
           })}

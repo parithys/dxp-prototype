@@ -89,7 +89,8 @@ test('the dates always start at the first available date (the SLA\'s earliest): 
   const view = fs.readFileSync('src/components/patterns/AppointmentBookingStep.tsx', 'utf8');
   assert.match(view, /min=\{earliest\}/, 'the calendar disables earlier dates');
   assert.doesNotMatch(view, /Unavailable|blocked/, 'no earlier day is drawn');
-  assert.doesNotMatch(view, /slots<\/span>|technician.*free|techniciansAvailable/i, 'no slot or technician counts on the dates');
+  assert.doesNotMatch(view, /technician.*free|techniciansAvailable/i, 'no technician counts on the dates');
+  assert.match(view, /bookableSlots\(existing, cluster, d\)\} \{bookableSlots\(existing, cluster, d\) === 1 \? 'slot' : 'slots'\}/, 'each available date states its free slots');
 });
 
 test('left / right arrows page the dates by 3 working days and never go before the first available date or past 30 days ahead', () => {
