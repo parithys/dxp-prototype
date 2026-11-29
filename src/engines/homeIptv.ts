@@ -52,14 +52,15 @@ export function iptvOneTimeLines(bundle: IptvBundleTerms | undefined, sel: HomeI
   const included = includedStbChargeQar(bundle, sel);
   if (included > 0 && sel.stb && sel.stb !== 'none') lines.push({ key: 'iptv-stb', label: `IPTV ${stbLabel(sel.stb)}`, amountQAR: included });
   const extra = extraStbChargeQar(bundle, sel);
-  if (extra > 0) lines.push({ key: 'iptv-extra-stb', label: `IPTV Additional STB x ${extraStbCount(sel)}`, amountQAR: extra });
+  if (extra > 0) lines.push({ key: 'iptv-extra-stb', label: `IPTV Additional ${sel.stb === 'lite' ? 'Lite' : 'Premium'} STB x ${extraStbCount(sel)}`, amountQAR: extra });
   return lines;
 }
 
-/** `serials`: the boxes' serial numbers are captured on the Add-ons page (an Instant Activation order scans them in the journey; a Field Engineer order leaves them to the field engineer). Disabled needs nothing; enabled needs a bundle, the STB choice when the bundle offers one, the serial number of a Premium or Lite STB, and - after one - an answer on additional STBs, with a serial number for each additional box. */
+/** `serials`: the boxes' serial numbers are captured on the Add-ons page (an Instant Activation order scans them in the journey; a Field Engineer order leaves them to the field engineer). Disabled needs nothing, and neither does an enabled switch with no bundle chosen; a chosen bundle needs the STB choice when the bundle offers one, the serial number of a Premium or Lite STB, and - after one - an answer on additional STBs, with a serial number for each additional box. */
 export function isIptvComplete(sel: HomeIptvSelection | undefined, serials = true): boolean {
   if (!sel?.enabled) return true;
-  if (!sel.bundleId) return sel.planIncluded === true;
+  // IPTV is optional: with no bundle chosen nothing has been added, so the page is complete and Continue is never held for it.
+  if (!sel.bundleId) return true;
   if (sel.stbOffered && !sel.stb) return false;
   // A Premium or Lite box is a physical unit: its serial number has to be scanned (or entered) before the choice is complete.
   if (serials && asksAdditionalStbs(sel) && !sel.stbSerial?.trim()) return false;

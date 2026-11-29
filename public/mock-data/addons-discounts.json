@@ -9839,7 +9839,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -9863,7 +9863,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -9888,7 +9888,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -9911,7 +9911,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -9931,7 +9931,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -9956,7 +9956,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -9976,7 +9976,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -9999,7 +9999,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -10022,7 +10022,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10042,7 +10042,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10062,7 +10062,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10082,7 +10082,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10102,7 +10102,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10122,7 +10122,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -10146,7 +10146,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -10171,7 +10171,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -10194,7 +10194,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10214,7 +10214,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -10239,7 +10239,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10259,7 +10259,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -10282,7 +10282,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -10305,7 +10305,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10325,7 +10325,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10345,7 +10345,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10365,7 +10365,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10385,7 +10385,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10405,7 +10405,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -10429,7 +10429,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -10454,7 +10454,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -10477,7 +10477,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10497,7 +10497,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -10522,7 +10522,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10542,7 +10542,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -10565,7 +10565,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -10588,7 +10588,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10608,7 +10608,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10628,7 +10628,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10648,7 +10648,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10668,7 +10668,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10688,7 +10688,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -10712,7 +10712,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -10737,7 +10737,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -10760,7 +10760,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10780,7 +10780,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -10805,7 +10805,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10825,7 +10825,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -10848,7 +10848,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -10871,7 +10871,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10891,7 +10891,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10911,7 +10911,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10931,7 +10931,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10951,7 +10951,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -10971,7 +10971,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -10995,7 +10995,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -11020,7 +11020,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -11043,7 +11043,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -11063,7 +11063,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -11088,7 +11088,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -11108,7 +11108,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -11131,7 +11131,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -11154,7 +11154,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -11174,7 +11174,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -11194,7 +11194,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -11214,7 +11214,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -11234,7 +11234,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -11254,7 +11254,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -11278,7 +11278,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -11303,7 +11303,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -11326,7 +11326,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -11346,7 +11346,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -11371,7 +11371,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -11391,7 +11391,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -11414,7 +11414,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -11437,7 +11437,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -11457,7 +11457,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -11477,7 +11477,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -11497,7 +11497,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -11517,7 +11517,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -11537,7 +11537,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -11561,7 +11561,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -11586,7 +11586,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -11609,7 +11609,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -11629,7 +11629,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -11654,7 +11654,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -11674,7 +11674,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -11697,7 +11697,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -11720,7 +11720,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -11740,7 +11740,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -11760,7 +11760,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -11780,7 +11780,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -11800,7 +11800,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -11820,7 +11820,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -11844,7 +11844,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -11869,7 +11869,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -11892,7 +11892,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -11912,7 +11912,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -11937,7 +11937,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -11957,7 +11957,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -11980,7 +11980,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -12003,7 +12003,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12023,7 +12023,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12043,7 +12043,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12063,7 +12063,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12083,7 +12083,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12103,7 +12103,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -12127,7 +12127,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -12152,7 +12152,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -12175,7 +12175,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12195,7 +12195,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -12220,7 +12220,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12240,7 +12240,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -12263,7 +12263,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -12286,7 +12286,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12306,7 +12306,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12326,7 +12326,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12346,7 +12346,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12366,7 +12366,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12386,7 +12386,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -12410,7 +12410,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -12435,7 +12435,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -12458,7 +12458,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12478,7 +12478,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -12503,7 +12503,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12523,7 +12523,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -12546,7 +12546,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -12569,7 +12569,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12589,7 +12589,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12609,7 +12609,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12629,7 +12629,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12649,7 +12649,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12669,7 +12669,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -12693,7 +12693,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -12718,7 +12718,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -12741,7 +12741,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12761,7 +12761,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -12786,7 +12786,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12806,7 +12806,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -12829,7 +12829,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -12852,7 +12852,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12872,7 +12872,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12892,7 +12892,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12912,7 +12912,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12932,7 +12932,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -12952,7 +12952,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -12976,7 +12976,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -13001,7 +13001,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -13024,7 +13024,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -13044,7 +13044,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -13069,7 +13069,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -13089,7 +13089,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -13112,7 +13112,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -13135,7 +13135,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -13155,7 +13155,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -13175,7 +13175,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -13195,7 +13195,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -13215,7 +13215,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -13235,7 +13235,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -13259,7 +13259,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -13284,7 +13284,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -13307,7 +13307,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -13327,7 +13327,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -13352,7 +13352,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -13372,7 +13372,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -13395,7 +13395,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -13418,7 +13418,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -13438,7 +13438,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -13458,7 +13458,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -13478,7 +13478,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -13498,7 +13498,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -13518,7 +13518,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -13542,7 +13542,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -13567,7 +13567,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -13590,7 +13590,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -13610,7 +13610,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -13635,7 +13635,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -13655,7 +13655,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -13678,7 +13678,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -13701,7 +13701,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -13721,7 +13721,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -13741,7 +13741,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -13761,7 +13761,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -13781,7 +13781,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -13801,7 +13801,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -13825,7 +13825,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -13850,7 +13850,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -13873,7 +13873,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -13893,7 +13893,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -13918,7 +13918,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -13938,7 +13938,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -13961,7 +13961,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -13984,7 +13984,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14004,7 +14004,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14024,7 +14024,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14044,7 +14044,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14064,7 +14064,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14084,7 +14084,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -14108,7 +14108,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -14133,7 +14133,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -14156,7 +14156,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14176,7 +14176,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -14201,7 +14201,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14221,7 +14221,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -14244,7 +14244,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -14267,7 +14267,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14287,7 +14287,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14307,7 +14307,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14327,7 +14327,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14347,7 +14347,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14367,7 +14367,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -14391,7 +14391,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -14416,7 +14416,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -14439,7 +14439,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14459,7 +14459,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -14484,7 +14484,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14504,7 +14504,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -14527,7 +14527,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -14550,7 +14550,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14570,7 +14570,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14590,7 +14590,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14610,7 +14610,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14630,7 +14630,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14650,7 +14650,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -14674,7 +14674,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -14699,7 +14699,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -14722,7 +14722,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14742,7 +14742,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -14767,7 +14767,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14787,7 +14787,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -14810,7 +14810,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -14833,7 +14833,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14853,7 +14853,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14873,7 +14873,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14893,7 +14893,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14913,7 +14913,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -14933,7 +14933,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -14957,7 +14957,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -14982,7 +14982,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -15005,7 +15005,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15025,7 +15025,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -15050,7 +15050,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15070,7 +15070,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -15093,7 +15093,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -15116,7 +15116,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15136,7 +15136,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15156,7 +15156,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15176,7 +15176,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15196,7 +15196,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15216,7 +15216,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -15240,7 +15240,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -15265,7 +15265,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -15288,7 +15288,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15308,7 +15308,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -15333,7 +15333,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15353,7 +15353,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -15376,7 +15376,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -15399,7 +15399,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15419,7 +15419,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15439,7 +15439,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15459,7 +15459,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15479,7 +15479,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15499,7 +15499,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -15523,7 +15523,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -15548,7 +15548,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -15571,7 +15571,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15591,7 +15591,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -15616,7 +15616,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15636,7 +15636,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -15659,7 +15659,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -15682,7 +15682,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15702,7 +15702,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15722,7 +15722,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15742,7 +15742,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15762,7 +15762,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15782,7 +15782,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -15806,7 +15806,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -15831,7 +15831,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -15854,7 +15854,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15874,7 +15874,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -15899,7 +15899,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15919,7 +15919,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -15942,7 +15942,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -15965,7 +15965,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -15985,7 +15985,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16005,7 +16005,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16025,7 +16025,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16045,7 +16045,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16065,7 +16065,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -16089,7 +16089,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -16114,7 +16114,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -16137,7 +16137,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16157,7 +16157,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -16182,7 +16182,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16202,7 +16202,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -16225,7 +16225,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -16248,7 +16248,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16268,7 +16268,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16288,7 +16288,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16308,7 +16308,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16328,7 +16328,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16348,7 +16348,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -16372,7 +16372,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -16397,7 +16397,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -16420,7 +16420,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16440,7 +16440,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -16465,7 +16465,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16485,7 +16485,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -16508,7 +16508,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -16531,7 +16531,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16551,7 +16551,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16571,7 +16571,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16591,7 +16591,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16611,7 +16611,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16631,7 +16631,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -16655,7 +16655,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -16680,7 +16680,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -16703,7 +16703,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16723,7 +16723,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -16748,7 +16748,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16768,7 +16768,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -16791,7 +16791,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -16814,7 +16814,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16834,7 +16834,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16854,7 +16854,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16874,7 +16874,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16894,7 +16894,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -16914,7 +16914,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -16938,7 +16938,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -16963,7 +16963,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -16986,7 +16986,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -17006,7 +17006,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -17031,7 +17031,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -17051,7 +17051,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -17074,7 +17074,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -17097,7 +17097,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -17117,7 +17117,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -17137,7 +17137,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -17157,7 +17157,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -17177,7 +17177,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -17197,7 +17197,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -17221,7 +17221,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -17246,7 +17246,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -17269,7 +17269,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -17289,7 +17289,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -17314,7 +17314,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -17334,7 +17334,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -17357,7 +17357,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -17380,7 +17380,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -17400,7 +17400,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -17420,7 +17420,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -17440,7 +17440,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -17460,7 +17460,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -17480,7 +17480,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -17504,7 +17504,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -17529,7 +17529,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -17552,7 +17552,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -17572,7 +17572,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12,
@@ -17597,7 +17597,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -17617,7 +17617,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 0,
@@ -17640,7 +17640,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 0
     },
     "lockInMonths": 0,
@@ -17663,7 +17663,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -17683,7 +17683,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -17703,7 +17703,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -17723,7 +17723,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12
@@ -17743,7 +17743,7 @@
     "extraStbPriceQAR": 199,
     "stb": {
       "included": true,
-      "litePriceQAR": 0,
+      "litePriceQAR": 99,
       "premiumPriceQAR": 150
     },
     "lockInMonths": 12

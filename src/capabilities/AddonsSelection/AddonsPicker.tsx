@@ -479,11 +479,11 @@ export function AddonsPicker({ selectedIds, onChange, selectedBilling = {}, sele
                 </div>
                 </div>
                 {options.length > 1 && homeTabs && listed.termOptions && (
-                  // Home Speed Booster: Lifetime (the ongoing monthly charge), or a fixed term chosen from the list (charged once).
+                  // Home Speed Booster: Recurring (the ongoing monthly charge), or a fixed term chosen from the list (charged once).
                   <div className="divider-top option-row-aside row gap-3">
                     <OptionToggle
                       label={`Billing for ${a.name}`}
-                      items={[{ key: 'monthly', label: `Lifetime · QAR ${formatAmount(options.find((o) => o.frequency === 'monthly')?.priceQAR ?? a.mrcQAR)}` }]}
+                      items={[{ key: 'monthly', label: `Recurring · QAR ${formatAmount(options.find((o) => o.frequency === 'monthly')?.priceQAR ?? a.mrcQAR)}` }]}
                       active={billing === 'monthly' ? 'monthly' : undefined}
                       onChange={() => {
                         const { [a.productId]: _dropped, ...rest } = selectedTerms;

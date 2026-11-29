@@ -225,14 +225,14 @@ export interface FreePeriod {
   months?: number;
 }
 
-/** The wording for a free add-on's validity ("Lifetime", "Free for 7 days"), or undefined when its record states none. */
+/** The wording for a free add-on's validity ("Free for 7 days"), or undefined when its record states no defined period: an open-ended (lifetime) add-on says nothing, a duration is shown only when there is one. */
 export function freePeriodLabel(period: FreePeriod | undefined): string | undefined {
-  if (!period) return undefined;
-  if (period.lifetime) return 'Lifetime';
+  if (!period || period.lifetime) return undefined;
   const unit = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
   if (period.months && period.months > 0) return `Free for ${unit(period.months, 'month')}`;
   if (period.days && period.days > 0) return `Free for ${unit(period.days, 'day')}`;
   return undefined;
+}
 
 /**
  * One representative of each category from a Frequently Used list: the add-on whose record names this customer's nationality or plan (a specific statement) before one stated for every customer,
@@ -247,5 +247,4 @@ export function representativePerCategory<T extends { frequentlyUsedFor?: Freque
     if (!held || specific(a) < specific(held)) best.set(c, a);
   }
   return list.filter((a) => best.get(categoryOf(a)) === a);
-}
 }

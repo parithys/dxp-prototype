@@ -38,7 +38,7 @@ test('one-time lines: the chargeable box and the additional boxes; nothing when 
 test('IPTV is complete when off, or with a bundle, the box choice (if offered) and - after a Premium or Lite STB only - its serial number and, if additional boxes were requested, their serial numbers (the page no longer asks)', () => {
   assert.equal(isIptvComplete(undefined), true);
   assert.equal(isIptvComplete({ enabled: false }), true);
-  assert.equal(isIptvComplete({ enabled: true }), false);
+  assert.equal(isIptvComplete({ enabled: true }), true, 'IPTV is optional: the switch on with no bundle chosen never holds Continue');
   assert.equal(isIptvComplete({ enabled: true, bundleId: 'B', stbOffered: true }), false, 'no box choice');
   assert.equal(isIptvComplete({ enabled: true, bundleId: 'B', stbOffered: true, stb: 'lite' }), false, 'a box with no serial number');
   assert.equal(isIptvComplete({ enabled: true, bundleId: 'B', stbOffered: true, stb: 'premium', stbSerial: '   ' }), false, 'a blank serial number is none');
@@ -70,7 +70,7 @@ test('every home IPTV bundle record states its STB terms and extra-box price, an
 test('a Triple Play plan has IPTV on without the switch, and a bundle is optional; a Dual Play plan must enable it first', () => {
   assert.equal(isIptvComplete({ enabled: true, planIncluded: true }), true);
   assert.equal(isIptvComplete({ enabled: true, planIncluded: true, bundleId: 'B', stbOffered: true }), false, 'a chosen bundle still needs its box choice');
-  assert.equal(isIptvComplete({ enabled: true }), false);
+  assert.equal(isIptvComplete({ enabled: true }), true, 'a Dual Play plan: the switch on with no bundle is still complete (nothing added)');
   const step = fs.readFileSync('src/capabilities/AddonsSelection/HomeAddonsStep.tsx', 'utf8');
   assert.match(step, /triple \? undefined : <IptvEnable/);
 });
@@ -123,4 +123,31 @@ test('the chosen IPTV bundle\'s card shows what is payable for its set-top box c
   assert.match(step, /cardCharge: \(a: AddonProduct\) => \(selection\.enabled && chosen && a\.productId === chosen\.productId \? iptvOneTimeLines\(chosen, selection\)/);
   const picker = fs.readFileSync('src/capabilities/AddonsSelection/AddonsPicker.tsx', 'utf8');
   assert.match(picker, /oneTime > 0 \? \(\s*<>\s*<p className="title title-xl leading-none whitespace-nowrap">QAR \{formatAmount\(oneTime\)\}/);
+});
+
+test('a physical Lite box is a chargeable add-on: every IPTV bundle that comes with a box states a Lite price above zero (demo QAR 99), and it is a one-time order line', () => {
+  const rows = JSON.parse(fs.readFileSync('public/mock-data/addons-discounts.json', 'utf8')).filter((a) => a.addonCategory === 'IPTV' && a.stb?.included);
+  assert.ok(rows.length > 0);
+  for (const r of rows) assert.ok(r.stb.litePriceQAR > 0, `${r.planId} ${r.name}`);
+  const b = { stb: { included: true, litePriceQAR: 99, premiumPriceQAR: 150 }, extraStbPriceQAR: 199 };
+  assert.deepEqual(iptvOneTimeLines(b, { enabled: true, stb: 'lite' }).map((l) => [l.key, l.label, l.amountQAR]), [['iptv-stb', 'IPTV Lite STB', 99]]);
+  assert.equal(iptvOneTimeLines(b, { enabled: true, stb: 'none' }).length, 0, 'App Only has no box to charge');
+});
+
+test('multi-room boxes follow the chosen type: Lite -> Lite, Premium -> Premium (the line, the notes and the serial prompts all name it)', () => {
+  const b = { stb: { included: true, litePriceQAR: 99, premiumPriceQAR: 150 }, extraStbPriceQAR: 199 };
+  assert.ok(iptvOneTimeLines(b, { enabled: true, stb: 'lite', extraStbs: 2 }).some((l) => l.label === 'IPTV Additional Lite STB x 2' && l.amountQAR === 398));
+  assert.ok(iptvOneTimeLines(b, { enabled: true, stb: 'premium', extraStbs: 1 }).some((l) => l.label === 'IPTV Additional Premium STB x 1' && l.amountQAR === 199));
+  const panel = fs.readFileSync('src/capabilities/AddonsSelection/HomeIptvPanels.tsx', 'utf8');
+  assert.match(panel, /Additional \$\{boxType\} STB \$\{i \+ 1\} Serial Number/);
+  assert.match(panel, /Additional \{boxType\} boxes: QAR/);
+});
+
+test('"Lifetime" is not shown on add-ons: a duration appears only when the record defines a validity period', async () => {
+  const m = await load('/src/engines/addonCategories.ts');
+  assert.equal(m.freePeriodLabel({ lifetime: true }), undefined);
+  assert.equal(m.freePeriodLabel(undefined), undefined);
+  assert.equal(m.freePeriodLabel({ months: 12 }), 'Free for 12 months');
+  assert.equal(m.freePeriodLabel({ days: 7 }), 'Free for 7 days');
+  assert.doesNotMatch(fs.readFileSync('src/capabilities/AddonsSelection/AddonsPicker.tsx', 'utf8'), /Lifetime ·/, 'the Speed Booster toggle says Recurring');
 });

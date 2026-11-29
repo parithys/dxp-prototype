@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Button, OptionToggle, Switch } from 'dxp-ui';
 import { SerialCaptureField } from './SerialCaptureField';
 import { scanMockSerial } from '../../data/reference/deviceScanMock';
-import { MAX_EXTRA_STBS, extraStbCount, type HomeIptvSelection, type StbChoice } from '../../engines/homeIptv';
+import { MAX_EXTRA_STBS, extraStbCount, includedStbChargeQar, type HomeIptvSelection, type StbChoice } from '../../engines/homeIptv';
 import { formatAmount } from '../../lib/format';
 import type { AddonProduct } from './AddonsPicker';
 
@@ -43,6 +43,9 @@ export function IptvStbChoices({ bundle, selection, onChange, serials = true }: 
   if (!terms?.included) return null;
   // The quantity is the bundle's own box plus the additional boxes requested (1 by default).
   const quantity = 1 + extraStbCount(selection);
+  // Additional boxes are always the same type as the chosen box (Lite -> Lite, Premium -> Premium): one choice, so a multi-room set-up is never mixed.
+  const boxType = selection.stb === 'premium' ? 'Premium' : selection.stb === 'lite' ? 'Lite' : undefined;
+  const boxCharge = includedStbChargeQar(bundle, selection);
   const setQuantity = (n: number) => onChange({ ...selection, extraStbs: Math.max(0, n - 1), extraStbSerials: selection.extraStbSerials?.slice(0, Math.max(0, n - 1)) });
   // App Only (no box - the default), Lite or Premium. The boxes' own terms (free or chargeable) are charged as before and read on the order.
   const items: { key: StbChoice; label: string }[] = [
@@ -61,10 +64,14 @@ export function IptvStbChoices({ bundle, selection, onChange, serials = true }: 
           onChange={(key) => (key === selection.stb ? undefined : onChange({ ...selection, stb: key as StbChoice, stbSerial: undefined, ...(key === 'none' ? { extraStbs: undefined, extraStbSerials: undefined } : {}) }))}
         />
       </div>
+      {/* A physical box is a chargeable add-on: what the chosen type costs, one-time (the Premium box on a Premium Free bundle is free). */}
+      {boxType && (
+        <p className="caption-secondary">{boxType} STB: {boxCharge > 0 ? `QAR ${formatAmount(boxCharge)}, one-time` : 'Free'}.</p>
+      )}
       {/* How many boxes: one by default (the bundle's own); each more is an additional box, charged by the bundle's extra-box price. */}
       {(selection.stb === 'lite' || selection.stb === 'premium') && (
         <div className="row gap-3">
-          <span className="title title-md font-semibold flex-1">Quantity</span>
+          <span className="title title-md font-semibold flex-1">Quantity{quantity > 1 ? ` (multi-room, ${boxType} boxes)` : ''}</span>
           <Button variant="secondary" size="icon" aria-label="Fewer STBs" className="btn-icon-bordered text-fg size-11" disabled={quantity <= 1} onClick={() => setQuantity(quantity - 1)}>
             <span aria-hidden="true" className="title title-xl">−</span>
           </Button>
@@ -75,7 +82,7 @@ export function IptvStbChoices({ bundle, selection, onChange, serials = true }: 
         </div>
       )}
       {quantity > 1 && (selection.stb === 'lite' || selection.stb === 'premium') && (
-        <p className="caption-secondary">Additional boxes: QAR {formatAmount(bundle.extraStbPriceQAR ?? 0)} each, one-time.</p>
+        <p className="caption-secondary">Additional {boxType} boxes: QAR {formatAmount(bundle.extraStbPriceQAR ?? 0)} each, one-time.</p>
       )}
       {/* Each additional box has its own serial number, captured as the first box's is. */}
       {serials && quantity > 1 && (selection.stb === 'lite' || selection.stb === 'premium') && (
@@ -85,7 +92,7 @@ export function IptvStbChoices({ bundle, selection, onChange, serials = true }: 
               key={i}
               kind="STB"
               sample={() => scanMockSerial('stb', stbSerialsTaken)}
-              label={`Additional STB ${i + 1} Serial Number`}
+              label={`Additional ${boxType} STB ${i + 1} Serial Number`}
               serial={selection.extraStbSerials?.[i]}
               onChange={(serial) => {
                 const next = Array.from({ length: quantity - 1 }, (_, j) => selection.extraStbSerials?.[j] ?? '');
@@ -98,7 +105,7 @@ export function IptvStbChoices({ bundle, selection, onChange, serials = true }: 
       )}
       {/* A Lite or Premium box is a physical unit: its serial number is captured here by scanning its barcode (and can be removed). */}
       {serials && (selection.stb === 'lite' || selection.stb === 'premium') && (
-        <SerialCaptureField kind="STB" label="STB Serial Number" sample={() => scanMockSerial('stb', stbSerialsTaken)} serial={selection.stbSerial} onChange={(stbSerial) => onChange({ ...selection, stbSerial })} />
+        <SerialCaptureField kind="STB" label={`${boxType} STB Serial Number`} sample={() => scanMockSerial('stb', stbSerialsTaken)} serial={selection.stbSerial} onChange={(stbSerial) => onChange({ ...selection, stbSerial })} />
       )}
     </div>
   );
