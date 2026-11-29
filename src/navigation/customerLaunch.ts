@@ -67,6 +67,9 @@ export type ActionOutcome = { kind: 'support' } | { kind: 'navigate'; to: string
 /** Where a navigation-manifest child goes when launched for this customer / service. */
 export function resolveAction(child: NavItem, launch: LaunchContext): ActionOutcome {
   if (child.key.endsWith('.support-requests')) return { kind: 'support' };
+  // New Connections opened for a customer is that customer's Existing Customer flow (their Contact page, identity already known), never the plain /start-connection (a New Customer journey that
+  // ignores the launch context). A role without the postpaid grant has the hub of cards instead (/new-connections), which carries the launch itself.
+  if (child.key === 'new-connections' && child.to === '/start-connection') return { kind: 'navigate', to: existingCustomerPath(launch.customerId), state: { startFresh: true, launch } };
   return { kind: 'navigate', to: child.to, state: { launch } };
 }
 
