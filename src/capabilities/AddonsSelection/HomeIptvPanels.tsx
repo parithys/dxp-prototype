@@ -23,7 +23,7 @@ export function IptvEnable({ enabled, onChange }: { enabled: boolean; onChange: 
 }
 
 /**
- * Inside the chosen bundle's own card: the set-top box choices, made right there (no side drawer) - the box the bundle comes with (Lite or Premium, free or chargeable by the bundle's own terms; "No STB" only
+ * Inside the chosen bundle's own card: the set-top box choices, made right there (no side drawer) - the box the bundle comes with (Lite or Premium, free or chargeable by the bundle's own terms; "App Only" only
  * where the plan does not include IPTV), then whether the customer needs additional physical STBs and how many (always chargeable).
  */
 export function IptvStbChoices({ bundle, selection, onChange, serials = true }: { bundle: AddonProduct | undefined; selection: HomeIptvSelection; onChange: (next: HomeIptvSelection) => void; serials?: boolean }) {
@@ -44,9 +44,9 @@ export function IptvStbChoices({ bundle, selection, onChange, serials = true }: 
   // The quantity is the bundle's own box plus the additional boxes requested (1 by default).
   const quantity = 1 + extraStbCount(selection);
   const setQuantity = (n: number) => onChange({ ...selection, extraStbs: Math.max(0, n - 1), extraStbSerials: selection.extraStbSerials?.slice(0, Math.max(0, n - 1)) });
-  // No STB (the default), Lite or Premium. The boxes' own terms (free or chargeable) are charged as before and read on the order.
+  // App Only (no box - the default), Lite or Premium. The boxes' own terms (free or chargeable) are charged as before and read on the order.
   const items: { key: StbChoice; label: string }[] = [
-    { key: 'none', label: 'No STB' },
+    { key: 'none', label: 'App Only' },
     { key: 'lite', label: 'Lite' },
     { key: 'premium', label: 'Premium' },
   ];

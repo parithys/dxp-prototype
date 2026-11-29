@@ -80,7 +80,7 @@ test('what is scanned follows what is ordered: the ONT or CPE and a box per STB 
   assert.deepEqual(keys(order('fibre', 'RFS_UNLIMITED', 'instant')), ['ont']);
   assert.deepEqual(keys(order('fwa', 'FWA_INDOOR', 'instant')), ['cpe']);
   assert.deepEqual(keys(order('fwa', 'FWA_INDOOR', 'instant', { iptv, extenders })), ['cpe', 'stb-0', 'stb-1', 'stb-2'], 'the two Mesh extenders are not rows here');
-  assert.deepEqual(keys(order('fibre', 'RFS_UNLIMITED', 'instant', { iptv: { ...iptv, stb: 'none' } })), ['ont'], 'No STB: no box to scan');
+  assert.deepEqual(keys(order('fibre', 'RFS_UNLIMITED', 'instant', { iptv: { ...iptv, stb: 'none' } })), ['ont'], 'App Only: no box to scan');
   assert.deepEqual(keys(order('fwa', 'FWA_INDOOR', 'field', { iptv, extenders })), ['cpe'], 'Field Engineer FWA: only the CPE serial, captured on its own page');
   assert.deepEqual(keys(order('fwa', 'FWA_OUTDOOR', 'instant', { iptv, extenders })), ['cpe']);
   assert.deepEqual(keys(order('fibre', 'RFS_UNLIMITED', 'field', { iptv, extenders })), [], 'Fiber, Field Engineer: nothing in the journey');

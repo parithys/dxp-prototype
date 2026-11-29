@@ -33,7 +33,7 @@ export interface HomeIptvSelection {
   extraStbSerials?: string[];
 }
 
-export const stbLabel = (c: StbChoice) => (c === 'premium' ? 'Premium STB' : c === 'lite' ? 'Lite STB' : 'No STB');
+export const stbLabel = (c: StbChoice) => (c === 'premium' ? 'Premium STB' : c === 'lite' ? 'Lite STB' : 'App Only');
 
 /** What the STB that comes with the bundle costs for the choice made (free for a free box, nothing for no box). */
 export function includedStbChargeQar(bundle: IptvBundleTerms | undefined, sel: HomeIptvSelection | undefined): number {

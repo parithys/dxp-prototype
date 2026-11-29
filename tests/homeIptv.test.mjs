@@ -102,9 +102,9 @@ test('the set-top box is chosen inside the chosen bundle\'s own card: no side dr
   assert.match(picker, /const extra = selected \? slot\?\.cardExtra\?\.\(a\) : undefined;/);
 });
 
-test('the box choice reads No STB -> Lite -> Premium, starts on No STB, and asks no quantity with No STB', () => {
+test('the box choice reads App Only -> Lite -> Premium, starts on App Only, and asks no quantity with App Only', () => {
   const panel = fs.readFileSync('src/capabilities/AddonsSelection/HomeIptvPanels.tsx', 'utf8');
-  assert.match(panel, /\{ key: 'none', label: 'No STB' \},\s*\{ key: 'lite', label: 'Lite' \},\s*\{ key: 'premium', label: 'Premium' \}/);
+  assert.match(panel, /\{ key: 'none', label: 'App Only' \},\s*\{ key: 'lite', label: 'Lite' \},\s*\{ key: 'premium', label: 'Premium' \}/);
   assert.match(panel, /stb: bundle\?\.stb\?\.included === true \? 'none' : undefined/);
   // The Quantity row is only for a Lite or Premium box.
   assert.match(panel, /\(selection\.stb === 'lite' \|\| selection\.stb === 'premium'\) && \(\s*<div className="row gap-3">\s*<span[^>]*>Quantity/);
