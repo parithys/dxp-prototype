@@ -5,7 +5,7 @@ import { CARD_IDLE, CARD_SELECTED, SelectedTick, SelectedCardTexture } from '../
 import { ADDON_FOCUS_EVENT, addonCardId } from '../../lib/addonFocus';
 import { MULTI_SIM_MAX, multiSimCountOf, multiSimsRequested } from '../../engines/multiSim';
 import { isAddonEligible, type AddonEligibilityContext, type AddonEligibilityRule } from '../../engines/addonEligibility';
-import { ADDON_CATEGORIES, FREQUENTLY_USED_TAB, isFrequentlyUsed, type FrequentlyUsedRule, isFreeAddon, addonCategoryOf, selectedPerCategory, type AddonPricingModel, type AddonBillingFrequency, type AddonBillingOption, type AddonTermOption, addonPriceDisplay, addonChargeType, addonWithBillingChoice, isAddonAvailable, defaultedFree, freePeriodLabel, type FreePeriod } from '../../engines/addonCategories';
+import { ADDON_CATEGORIES, FREQUENTLY_USED_TAB, isFrequentlyUsed, representativePerCategory, type FrequentlyUsedRule, isFreeAddon, addonCategoryOf, selectedPerCategory, type AddonPricingModel, type AddonBillingFrequency, type AddonBillingOption, type AddonTermOption, addonPriceDisplay, addonChargeType, addonWithBillingChoice, isAddonAvailable, defaultedFree, freePeriodLabel, type FreePeriod } from '../../engines/addonCategories';
 import { appliedDiscountFor, discountedAddon, type AddonDiscount, type AppliedAddonDiscounts } from '../../engines/addonDiscounts';
 import { formatAmount } from '../../lib/format';
 import { listEntities } from '../../services/entityOps';
@@ -69,6 +69,11 @@ const CATEGORY_TAG: Record<string, string> = {
   Mesh: 'badge-tag-blue',
   'Speed Booster': 'badge-tag-amber',
   Voice: 'badge-tag-green',
+  'Local Data': 'badge-tag-blue',
+  'Local Minutes': 'badge-tag-green',
+  International: 'badge-tag-violet',
+  Roaming: 'badge-tag-amber',
+  Combo: 'badge-tag-red',
 };
 
 /** What a page puts around one tab's add-on lists: before them, after them, or in place of them (the home IPTV tab: its enable switch, its set-top box questions). */
@@ -312,7 +317,8 @@ export function AddonsPicker({ selectedIds, onChange, selectedBilling = {}, sele
     !q || [a.name, a.description, addonPriceDisplay(a)?.primary, addonPriceDisplay(a)?.secondary, a.priceLabel, String(a.mrcQAR)].some((t) => t?.toLowerCase().includes(q));
   // Frequently Used: the add-ons whose record says they suit this customer's plan and nationality. The tab is always there; with no match it says so.
   // On the home page the tab holds paid add-ons only (a free one is the plan's own and is under its category); elsewhere it is as it was.
-  const frequent = eligibilityContext ? addons.filter((a) => isFrequentlyUsed(a, eligibilityContext) && !(homeTabs && isFreeAddon(a))) : [];
+  // The tab spans every category with one representative each (a free add-on is the plan's own, found under its category): paid add-ons only.
+  const frequent = eligibilityContext ? representativePerCategory(addons.filter((a) => isFrequentlyUsed(a, eligibilityContext) && !isFreeAddon(a)), categoryOf) : [];
   // The home page lists only the categories the plan has add-ons in (a Mesh tab for a plan with no Mesh add-on would be an empty promise); Frequently Used is always there.
   const tabs: string[] = [...(homeTabs ? homeTabs.filter((c) => addons.some((a) => categoryOf(a) === c)) : ADDON_CATEGORIES), FREQUENTLY_USED_TAB];
   const activeTab: string = category;
@@ -326,8 +332,8 @@ export function AddonsPicker({ selectedIds, onChange, selectedBilling = {}, sele
   const shownHere = (a: AddonProduct) => !slot?.hide?.(a);
   const paid = useTabs ? inTab('paid').filter(matchesSearch).filter(shownHere) : [];
   // Frequently Used is an aggregated view of the paid add-ons that suit the plan: a free add-on is the plan's own (on the order from the start) and is found under its category.
-  // Only the home Add-ons page (homeTabs) has this view: the postpaid and prepaid pages keep their Frequently Used tab as it was.
-  const aggregated = Boolean(homeTabs) && activeTab === FREQUENTLY_USED_TAB;
+  // Every Add-ons page with tabs (home and postpaid) shows this view, one add-on per category.
+  const aggregated = activeTab === FREQUENTLY_USED_TAB;
   const free = useTabs && !aggregated ? inTab('free').filter(matchesSearch).filter(shownHere) : [];
   const shown = useTabs ? [...paid, ...free] : addons;
   const perCategory: Record<string, number> = homeTabs
@@ -417,11 +423,11 @@ export function AddonsPicker({ selectedIds, onChange, selectedBilling = {}, sele
                     : {})}
                 >
                 <span className={`option-glyph option-glyph-lg ${selected ? 'glyph-chosen' : ''}`}>
-                  <Icon path={DATA_ICON} className="size-5 " />
+                  <Icon path={DATA_ICON} className="size-7" />
                 </span>
                 <div className="min-w-0 flex-1">
                   {/* Frequently Used gathers add-ons of every category: each says which one it is in, so similar products are not mistaken for each other. */}
-                  {aggregated && a.addonCategory && <span className={`badge ${CATEGORY_TAG[a.addonCategory] ?? 'badge-filled-neutral'} mb-1`}>{a.addonCategory}</span>}
+                  {aggregated && categoryOf(a) && <span className={`badge ${CATEGORY_TAG[categoryOf(a)] ?? 'badge-filled-neutral'} mb-1`}>{categoryOf(a)}</span>}
                   {/* The Add-ons page names an add-on by what it gives ("2.5 GB full-speed data"); elsewhere the name leads and the description follows. */}
                   <p className="title title-md font-semibold leading-snug">{namedByContent ? a.description ?? a.name : a.name}</p>
                   {!namedByContent && a.description && <p className="caption-secondary">{a.description}</p>}

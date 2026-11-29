@@ -1467,9 +1467,9 @@
   .panel-body {
     @apply empty:hidden;
   }
-  /* The larger glyph of a row card whose copy can wrap (an add-on): top-aligned, so it stays beside the first line. */
+  /* The larger glyph of a row card whose copy can wrap (an add-on): top-aligned, so it stays beside the first line. Its tile is the soft teal of the detail icons, not the near-white --surface, so it reads against the card. */
   .option-glyph-lg {
-    @apply size-14 self-start items-center justify-center;
+    @apply size-14 self-start items-center justify-center bg-[var(--detail-icon-tile-bg)];
   }
   .start-card {
     @apply flex flex-col gap-3 items-start p-5 text-left;

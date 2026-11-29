@@ -26,7 +26,7 @@ export function HomeExtendersCard({ terms, selection, onChange, serials = true }
       <SelectedTick />
       <div className="row option-row">
         <span className="option-glyph option-glyph-lg glyph-chosen">
-          <Icon path={INSTALLATION_WIFI} className="size-5" />
+          <Icon path={INSTALLATION_WIFI} className="size-7" />
         </span>
         <div className="min-w-0 flex-1">
           <p className="title title-md font-semibold leading-snug">{included > 0 ? `${included} Free Wi-Fi ${included === 1 ? 'Extender' : 'Extenders'}` : 'Wi-Fi Extenders'}</p>

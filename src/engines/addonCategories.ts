@@ -23,6 +23,8 @@ export interface FrequentlyUsedRule {
   nationalities?: string[];
   /** The selected plan's productId. */
   plans?: string[];
+  /** Stated for every customer: matches with no nationality or plan condition (it is never implied by an empty block). */
+  allCustomers?: boolean;
 }
 export interface FrequentlyUsedContext {
   planId?: string;
@@ -32,7 +34,7 @@ export function isFrequentlyUsed(addon: { frequentlyUsedFor?: FrequentlyUsedRule
   const rule = addon.frequentlyUsedFor;
   const nationalities = rule?.nationalities ?? [];
   const plans = rule?.plans ?? [];
-  if (nationalities.length === 0 && plans.length === 0) return false;
+  if (nationalities.length === 0 && plans.length === 0) return rule?.allCustomers === true;
   // An unknown nationality or plan cannot be shown to satisfy a condition that names one.
   if (nationalities.length > 0 && !(ctx.nationality && nationalities.some((n) => n.toLowerCase() === ctx.nationality!.trim().toLowerCase()))) return false;
   if (plans.length > 0 && !(ctx.planId && plans.includes(ctx.planId))) return false;
@@ -231,4 +233,19 @@ export function freePeriodLabel(period: FreePeriod | undefined): string | undefi
   if (period.months && period.months > 0) return `Free for ${unit(period.months, 'month')}`;
   if (period.days && period.days > 0) return `Free for ${unit(period.days, 'day')}`;
   return undefined;
+
+/**
+ * One representative of each category from a Frequently Used list: the add-on whose record names this customer's nationality or plan (a specific statement) before one stated for every customer,
+ * else the first listed. The list keeps its own order; a category with none contributes none.
+ */
+export function representativePerCategory<T extends { frequentlyUsedFor?: FrequentlyUsedRule }>(list: readonly T[], categoryOf: (a: T) => string): T[] {
+  const specific = (a: T) => ((a.frequentlyUsedFor?.nationalities?.length ?? 0) > 0 || (a.frequentlyUsedFor?.plans?.length ?? 0) > 0 ? 0 : 1);
+  const best = new Map<string, T>();
+  for (const a of list) {
+    const c = categoryOf(a);
+    const held = best.get(c);
+    if (!held || specific(a) < specific(held)) best.set(c, a);
+  }
+  return list.filter((a) => best.get(categoryOf(a)) === a);
+}
 }

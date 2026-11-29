@@ -339,14 +339,22 @@ test('Frequently Used is the last tab and lists only add-ons whose record says s
   assert.equal(m.FREQUENTLY_USED_TAB, 'Frequently Used');
   assert.ok(!m.ADDON_CATEGORIES.includes(m.FREQUENTLY_USED_TAB), 'it is a view, not a category an add-on is filed under');
   // The independent expectation: the add-ons the business has named, and who they are frequently used for.
-  const STATED = { 'PROD-172': { nationalities: ['Indian'] } };
-  const withBlock = Object.fromEntries(addons.filter((a) => a.frequentlyUsedFor).map((a) => [a.productId, a.frequentlyUsedFor]));
+  // (2026-11-29 demo data: one representative per category is stated for every customer, so the tab spans every category.)
+  const ALL = { allCustomers: true };
+  const STATED = { 'PROD-160': ALL, 'PROD-167': ALL, 'PROD-171': ALL, 'PROD-172': { nationalities: ['Indian'] }, 'PROD-178': ALL, 'PROD-256': ALL, 'PROD-257': ALL };
+  const withBlock = Object.fromEntries(allAddons.filter((a) => a.frequentlyUsedFor).map((a) => [a.productId, a.frequentlyUsedFor]));
   assert.deepEqual(withBlock, STATED);
-  const indian = addons.filter((a) => m.isFrequentlyUsed(a, { nationality: 'Indian', planId: 'PROD-104' })).map((a) => a.productId);
-  assert.deepEqual(indian, ['PROD-172']);
+  const indian = allAddons.filter((a) => m.isFrequentlyUsed(a, { nationality: 'Indian', planId: 'PROD-104' })).map((a) => a.productId);
+  assert.deepEqual(indian, ['PROD-160', 'PROD-167', 'PROD-171', 'PROD-172', 'PROD-178', 'PROD-256', 'PROD-257']);
   // The other country add-ons are NOT assumed to suit their nationalities until the business states it.
-  for (const nat of ['Pakistani', 'Filipino', 'Bangladeshi', 'Egyptian', 'Qatari']) assert.deepEqual(addons.filter((a) => m.isFrequentlyUsed(a, { nationality: nat })).map((a) => a.productId), [], nat);
-  assert.deepEqual(addons.filter((a) => m.isFrequentlyUsed(a, {})).map((a) => a.productId), [], 'an unknown nationality satisfies nothing');
+  const everyone = ['PROD-160', 'PROD-167', 'PROD-171', 'PROD-178', 'PROD-256', 'PROD-257'];
+  for (const nat of ['Pakistani', 'Filipino', 'Bangladeshi', 'Egyptian', 'Qatari']) assert.deepEqual(allAddons.filter((a) => m.isFrequentlyUsed(a, { nationality: nat })).map((a) => a.productId), everyone, nat);
+  assert.deepEqual(allAddons.filter((a) => m.isFrequentlyUsed(a, {})).map((a) => a.productId), everyone, 'an unknown nationality satisfies only what is stated for everyone');
+  // One representative per category, and a customer-specific statement is preferred to one stated for everyone (International: India Booster for an Indian customer, else International Booster).
+  const pick = (nat) => m.representativePerCategory(allAddons.filter((a) => m.isFrequentlyUsed(a, { nationality: nat })), m.addonCategoryOf);
+  assert.deepEqual(pick('Pakistani').map((a) => m.addonCategoryOf(a)).sort(), [...m.ADDON_CATEGORIES].sort(), 'every category once');
+  assert.equal(pick('Indian').find((a) => m.addonCategoryOf(a) === 'International').productId, 'PROD-172');
+  assert.equal(pick('Pakistani').find((a) => m.addonCategoryOf(a) === 'International').productId, 'PROD-171');
 });
 
 test('every condition present must hold; an empty or absent block never matches', () => {
@@ -419,15 +427,20 @@ test('free add-ons of a home plan go on the order by default: all of them, IPTV 
   assert.equal(ids(true).length + rows.filter((r) => !ids(true).includes(r.id)).length, rows.length);
 });
 
-test('the home Frequently Used tab is an aggregated view: paid add-ons only, each naming its category, one selection shared with the category tab; other pages are untouched', async () => {
+test('the Frequently Used tab is an aggregated view on the home and postpaid Add-ons pages: one paid add-on per category, each naming its category, one selection shared with the category tab', async () => {
   const fs = await import('node:fs');
   const src = fs.readFileSync('src/capabilities/AddonsSelection/AddonsPicker.tsx', 'utf8');
-  assert.match(src, /const aggregated = Boolean\(homeTabs\) && activeTab === FREQUENTLY_USED_TAB;/);
+  assert.match(src, /const aggregated = activeTab === FREQUENTLY_USED_TAB;/);
   assert.match(src, /const free = useTabs && !aggregated \? /);
-  assert.match(src, /\{aggregated && a\.addonCategory && <span className=\{`badge \$\{CATEGORY_TAG\[a\.addonCategory\] \?\? 'badge-filled-neutral'\} mb-1`\}>\{a\.addonCategory\}<\/span>\}/);
-  // Each home category has its own colour, and no two share one.
-  const tags = [...src.match(/const CATEGORY_TAG[\s\S]*?\n\};/)[0].matchAll(/'badge-tag-(\w+)'/g)].map((x) => x[1]);
-  assert.ok(tags.length >= 4 && new Set(tags).size === tags.length, 'distinct colours');
+  assert.match(src, /\{aggregated && categoryOf\(a\) && <span className=\{`badge \$\{CATEGORY_TAG\[categoryOf\(a\)\] \?\? 'badge-filled-neutral'\} mb-1`\}>\{categoryOf\(a\)\}<\/span>\}/);
+  assert.match(src, /representativePerCategory\(addons\.filter\(\(a\) => isFrequentlyUsed\(a, eligibilityContext\) && !isFreeAddon\(a\)\), categoryOf\)/);
+  // Within a page's categories (home's four; postpaid's six, 'Others' keeping the neutral tag) no two share a colour.
+  const map = src.match(/const CATEGORY_TAG[\s\S]*?\n\};/)[0];
+  const colour = (c) => map.match(new RegExp(`['"]?${c}['"]?: 'badge-tag-(\\w+)'`))?.[1];
+  for (const page of [m.HOME_ADDON_TABS, m.ADDON_CATEGORIES.filter((c) => c !== 'Others')]) {
+    const tags = page.map(colour);
+    assert.ok(tags.every(Boolean) && new Set(tags).size === tags.length, `distinct colours: ${page}`);
+  }
   // The same cards and the same selectedIds as the category tab: nothing is copied, so a choice made here is the choice there.
   assert.match(src, /frequent\.filter\(\(a\) => isFreeAddon\(a\) === \(pricing === 'free'\)\)/);
 });
