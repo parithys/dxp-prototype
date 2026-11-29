@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
-import { Button, Card, Modal, type Column, Icon, Input, PhoneNumberInput, Select, Tooltip, FILE, ARROW_RIGHT, BARCODE_ICON, BOLT, BUILDING, CHEVRON_LEFT, HASH, HOUSE, INSTALLATION_WIFI, LAYERS_ICON, PIN, SEARCH, SIGNAL_TOWER, THUMBS_UP, WARNING_ALT, WIFI } from 'dxp-ui';
+import { Button, Card, Modal, type Column, Icon, Input, PhoneNumberInput, Select, Textarea, Tooltip, FILE, ARROW_RIGHT, BARCODE_ICON, BOLT, BUILDING, CHEVRON_LEFT, HASH, HOUSE, INSTALLATION_WIFI, LAYERS_ICON, PIN, SEARCH, SIGNAL_TOWER, THUMBS_UP, WARNING_ALT, WIFI } from 'dxp-ui';
 import { CARD_IDLE, CARD_SELECTED, SelectedTick } from '../../components/primitives/offerCardParts';
 import { AVAILABILITY_STATUS, MBB_OFFERS, type AvailabilityBuilding, type AvailabilityStatusKey, type AvailabilityUnit } from '../../data/reference/serviceAvailabilityData';
 import { Link, useLocation, useNavigate } from '../../lib/router';
@@ -129,6 +129,8 @@ export function ServiceAvailability() {
   // The KID in use whose dialog the agent has closed with its X (the dialog only closes; Abandon Order is what leaves).
   const [dismissedKid, setDismissedKid] = useState<string | null>(null);
   const [fwaType, setFwaType] = useState<string | null>(null);
+  // The Address Description for the location identified: carried into the connection as part of its Service/Installation Address.
+  const [addressDescription, setAddressDescription] = useState('');
   const [loading, setLoading] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const resultRef = useRef<HTMLDivElement>(null);
@@ -151,6 +153,7 @@ export function ServiceAvailability() {
     setSelectedOffer(null);
     setDismissedKid(null);
     setFwaType(null);
+    setAddressDescription('');
   };
 
   const chooseMode = (id: SearchModeId) => {
@@ -230,7 +233,7 @@ export function ServiceAvailability() {
   const handOff: RfsHandOff | undefined = b && (proceed === 'fibre' || proceed === 'fwa') && result
     ? {
         service: proceed, status: result.status, fwaType: (fwaType ?? undefined) as RfsHandOff['fwaType'], buildingName: buildingNameOf(b, currentUnit?.unit) || undefined, kid: currentUnit?.kid, vfid: currentUnit?.vfid, kidInUse: inUse,
-        address: { zone: b.zone, streetNo: b.street, buildingNo: b.building, aptFlatUnit: currentUnit?.unit || undefined, city: areaNameOf(b) },
+        address: { zone: b.zone, streetNo: b.street, buildingNo: b.building, aptFlatUnit: currentUnit?.unit || undefined, city: areaNameOf(b), addressLine: addressDescription.trim() || undefined },
       }
     : undefined;
   const canUseCommon = canUseFeature(personaId, COMMON_CONTACT_FEATURE);
@@ -569,6 +572,12 @@ export function ServiceAvailability() {
                   ))}
                 </div>
               </>
+            )}
+            {/* Once the service location / KID is identified, its Address Description can be given: it goes with the address into the connection. */}
+            {status.sellable && currentUnit && !blockingOrder && (
+              <div className="mt-6 max-w-3xl">
+                <Textarea label="Address Description" rows={2} placeholder="e.g. Near City Center Mall, opposite Al Rayyan Park" value={addressDescription} onChange={(e) => setAddressDescription(e.target.value)} />
+              </div>
             )}
             {currentUnit && blockingOrder && (
               <div role="alert" className="mt-6 notice-danger pad-row stack gap-2">

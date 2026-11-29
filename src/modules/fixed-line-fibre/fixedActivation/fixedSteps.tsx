@@ -8,7 +8,8 @@ import { isFixedNumberAutoAllocated, isFwaService, type IndoorUnitDetails } from
 import { billingAddressLine, type BillingAddressFields } from '../../../engines/billingAddress';
 import type { GuidedContactValue } from '../../../components/patterns/guidedContactModel';
 import { InstallationAddressView } from './InstallationAddressView';
-import { isInstallationAddressValid } from './installationAddress';
+import { InstallationAddressSettler } from './InstallationAddressSettler';
+import { installationAddressConfirmed, isInstallationAddressValid } from './installationAddress';
 import type { ZsbAddressValue } from '../../../components/patterns/ZsbAddressStep';
 import { appointmentBookingStep } from '../../../capabilities';
 import { appointmentSummary } from '../../../components/patterns/wizard/commonSummaries';
@@ -187,6 +188,9 @@ export function homeInstallationAddressStep(): WizardStep {
     label: HOME_ADDRESS_LABEL,
     summary: homeInstallationSummary,
     skip: (values) => !values.rfsCheck,
+    // The address Check RFS identified is the confirmed one: with a KID it is complete, so Continue passes over this page (it stays in the rail) and the address is put on the order here.
+    autoPass: installationAddressConfirmed,
+    headless: ({ values, setValue }) => <InstallationAddressSettler values={values} setValue={setValue} />,
     render: ({ values, setValue }) => <InstallationAddressView values={values} setValue={setValue} />,
     isValid: isInstallationAddressValid,
   };
