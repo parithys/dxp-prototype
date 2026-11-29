@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Badge, Button, CALENDAR_ICON, Checkbox, Icon, DateInput, Textarea, CLOCK, Label } from 'dxp-ui';
+import { Badge, Button, CALENDAR_ICON, CHEVRON_LEFT, CHEVRON_RIGHT, Checkbox, Icon, DateInput, Textarea, CLOCK, Label } from 'dxp-ui';
 import { isWorkingDay } from '../../data/portInRules';
 import { CARD_IDLE, CARD_SELECTED, SelectedTick } from '../primitives/offerCardParts';
 import {
@@ -9,7 +9,10 @@ import {
   MAX_DAYS_AHEAD,
   TIME_SLOTS,
   addDaysIso,
-  bookableSlots,
+  DATE_STRIP_STEP,
+  bookableDays,
+  stripWindow,
+  isDayFull,
   dateLong,
   dateShort,
   dayOfMonth,
@@ -20,7 +23,6 @@ import {
   slotLabel,
   todayIso,
   weekdayShort,
-  workingDaysFrom,
 } from './appointmentModel';
 import type { AppointmentBookingValue, BookedAppointment } from './appointmentModel';
 import { useAppSelector } from '../../stores/hooks';
@@ -33,8 +35,7 @@ interface AppointmentBookingStepProps {
   onChange: (value: AppointmentBookingValue) => void;
 }
 
-// Pattern 9: Appointment Booking - the SLA cluster, then the date strip (the next working days from the earliest date, each with the
-// slots it still has), the day's time slots with the technicians free, the customer's own request for a specific date and time
+// Pattern 9: Appointment Booking - the SLA cluster, then the date strip (the working days from the earliest date the SLA allows, paged with arrows), the selected day's time slots (a full one disabled), the customer's own request for a specific date and time
 // (a later date makes the order future-dated), the appointment notes and the documents the technician collects (defaulted from
 // the persona). Bounded by the location's SLA cluster (SCR-028/049/083/109/115). Book Appointment fields (FLD-372-377): Collect
 // QID/CAF are the document choices here; the FNP Identifier is handled by the caller.
@@ -57,19 +58,21 @@ export function AppointmentBookingStep({ value, onChange }: AppointmentBookingSt
   const personaId = useAppSelector((s) => s.persona.activePersonaId);
   const today = todayIso();
   const earliest = earliestDate(today);
-  // The strip starts at the earliest date; a date picked on the calendar (up to MAX_DAYS_AHEAD days ahead) moves its start there.
-  const [stripFrom, setStripFrom] = useState<string | undefined>();
-  const strip = useMemo(() => workingDaysFrom(stripFrom ?? earliest), [stripFrom, earliest]);
+  // The strip always starts at the first available date (the SLA's earliest): the arrows move it by DATE_STRIP_STEP working days through the bookable days, never before that first date; a date picked on the
+  // calendar (up to MAX_DAYS_AHEAD days ahead) moves the window to it.
+  const days = useMemo(() => bookableDays(today), [today]);
+  const [offset, setOffset] = useState(0);
+  const { start, dates: strip } = useMemo(() => stripWindow(days, offset), [days, offset]);
   const calendarRef = useRef<HTMLDivElement>(null);
   // The date being the earliest (the Earliest chip, or the agent picking it) brings the strip back to the start.
   useEffect(() => {
-    if (value.date === earliest) setStripFrom(undefined);
+    if (value.date === earliest) setOffset(0);
   }, [value.date, earliest]);
 
   useEffect(() => {
     listEntities<BookedAppointment>('appointments').then(setExisting);
     // Starts on the earliest date with the persona's documents; a date outside the strip or a slot this step no longer offers is dropped.
-    const dateOk = value.date !== undefined && strip.includes(value.date);
+    const dateOk = value.date !== undefined && days.includes(value.date);
     const slotOk = dateOk && value.timeSlot !== undefined && TIME_SLOTS.includes(value.timeSlot);
     const patch: AppointmentBookingValue = {};
     // No cluster is asked: the booking is made in the first SLA cluster (the cluster follows the location in the real system - not in this data).
@@ -82,6 +85,13 @@ export function AppointmentBookingStep({ value, onChange }: AppointmentBookingSt
   }, []);
 
   const { cluster, date, timeSlot } = value;
+  // The date the booking opens on is the earliest one that still has a slot: a fully booked day is not offered as the start.
+  useEffect(() => {
+    if (!cluster || !date || existing.length === 0 || value.timeSlot || !isDayFull(existing, cluster, date)) return;
+    const next = strip.find((d) => !isDayFull(existing, cluster, d));
+    if (next && next !== date) onChange({ ...value, date: next });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [existing, cluster, date]);
   const slotFull = (c: string | undefined, d: string | undefined, s: string) => Boolean(c && d && isSlotFull(existing, c, d, s));
   // A cluster or date change keeps the chosen slot only while it is still free there.
   const choose = (patch: Partial<AppointmentBookingValue>) => {
@@ -119,35 +129,47 @@ export function AppointmentBookingStep({ value, onChange }: AppointmentBookingSt
               min={earliest}
               max={addDaysIso(today, MAX_DAYS_AHEAD)}
               isDateDisabled={(d) => !isWorkingDay(d)}
+              hideOutOfRange
               value={date ?? ''}
               onChange={(e) => {
                 const picked = e.target.value;
                 if (!picked || !isWorkingDay(picked)) return;
-                setStripFrom(picked);
+                const at = days.indexOf(picked);
+                if (at >= 0) setOffset(at);
                 choose({ date: picked });
               }}
             />
             </div>
           </div>
         </div>
-        <div className="calendar-grid">
+        <div className="date-strip">
+        <Button variant="secondary" size="icon" type="button" aria-label="Earlier dates" disabled={start === 0} onClick={() => setOffset(Math.max(0, start - DATE_STRIP_STEP))} className="btn-icon-bordered date-strip-arrow">
+          <Icon path={CHEVRON_LEFT} className="size-5" />
+        </Button>
+        <div className="calendar-grid flex-1 min-w-0">
           {strip.map((d) => {
             const selected = date === d;
+            const full = Boolean(cluster && isDayFull(existing, cluster, d));
             return (
               <button
                 key={d}
                 type="button"
                 aria-pressed={selected}
+                disabled={full}
                 onClick={() => choose({ date: d })}
-                className={`option-cell ${selected ? CARD_SELECTED : CARD_IDLE}`}
+                className={`option-cell disabled:cursor-not-allowed ${full ? 'option-unavailable' : selected ? CARD_SELECTED : CARD_IDLE}`}
               >
-                {selected && <SelectedTick />}
-                <span className="block text-secondary">{weekdayShort(d)}</span>
-                <span className="block title title-xl">{dayOfMonth(d)}</span>
-                {cluster && <span className="block caption-muted">{bookableSlots(existing, cluster, d)} slots</span>}
+                {selected && !full && <SelectedTick />}
+                <span className={`block ${full ? 'text-muted' : 'text-secondary'}`}>{weekdayShort(d)}</span>
+                <span className={`block title title-xl ${full ? 'text-muted' : ''}`}>{dayOfMonth(d)}</span>
+                {full && <span className="block caption-muted">Not Available</span>}
               </button>
             );
           })}
+        </div>
+        <Button variant="secondary" size="icon" type="button" aria-label="Later dates" disabled={start + strip.length >= days.length} onClick={() => setOffset(start + DATE_STRIP_STEP)} className="btn-icon-bordered date-strip-arrow">
+          <Icon path={CHEVRON_RIGHT} className="size-5" />
+        </Button>
         </div>
       </section>
 
@@ -173,7 +195,7 @@ export function AppointmentBookingStep({ value, onChange }: AppointmentBookingSt
                 >
                   {selected && !full && <SelectedTick />}
                   <span className={`title title-md block ${full ? 'text-muted' : ''}`}>{slotLabel(slot)}</span>
-                  <span className={`block text-[length:var(--fs-body)] ${full ? 'text-muted' : 'text-fg-2'}`}>{full ? 'Not Available' : selected ? 'Selected' : 'Available'}</span>
+                  <span className={`block text-[length:var(--fs-body)] ${full ? 'text-muted' : 'text-fg-2'}`}>{full ? 'Fully Booked' : selected ? 'Selected' : 'Available'}</span>
                 </button>
               );
             })}

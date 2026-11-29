@@ -1168,6 +1168,13 @@
   .calendar-grid {
     @apply grid grid-cols-4 sm:grid-cols-7 gap-3;
   }
+  /* The date strip with its arrows beside it: the arrows run the full height of the date cards. */
+  .date-strip {
+    @apply flex items-stretch gap-3;
+  }
+  .date-strip-arrow {
+    @apply h-auto w-10 shrink-0 self-stretch rounded-[var(--radius-card)];
+  }
   .option-cell {
     @apply relative rounded-[var(--radius-card)] border px-2 py-3 text-center;
   }
