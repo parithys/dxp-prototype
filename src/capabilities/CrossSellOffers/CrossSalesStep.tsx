@@ -109,7 +109,8 @@ export function CrossSalesStep({
 
   // Nothing on offer is its own outcome, not an empty state to sit in.
   useEffect(() => {
-    if (offers && offers.length === 0 && value.decision !== 'none') onChange({ decision: 'none' });
+    // Only when nothing has been decided: an offer the agent already accepted (from the standard offers a customer with none of their own is shown) is never overwritten by a reload of the list.
+    if (offers && offers.length === 0 && value.decision === undefined) onChange({ decision: 'none' });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [offers]);
 

@@ -37,7 +37,8 @@ test('the home journey\'s pass-through Recommended Offers page is not drawn whil
 
 test('a New Home offer moves on only once its plan\'s credit check is read, so the journey passes over Add-ons to the step after them', () => {
   const sel = read('src/modules/new-connection/steps/ProductSelection.tsx');
-  assert.match(sel, /const waitsForOfferPlan = homeJourney && values\.offerCarried === true && crossSales\?\.decision === 'accepted' && \(!values\.productId \|\| values\.creditCheckPass === undefined\);/);
+  assert.match(sel, /const waitsForOfferPlan = homeJourney && crossSales\?\.decision === 'accepted' && \(!values\.productId \|\| values\.creditCheckPass === undefined\);/);
+  assert.doesNotMatch(sel, /waitsForOfferPlan = [^;]*offerCarried/, 'an offer chosen on this page (Check RFS start) waits for its credit check too, not only a carried one: otherwise Offers & Plans opens once, then is skipped on Back and re-select');
   assert.match(sel, /Boolean\(product\) && \(!waitsForOfferPlan || waitedForPlan\) &&/);
   // The Add-ons page is passed over unless "Customise Add-ons" was pressed on a Standard Plan; that button is the plan step's.
   assert.match(read('src/capabilities/AddonsSelection/step.tsx'), /key: 'planExtras'[\s\S]*autoPass: \(values\) => !values\.customiseAddons/);
@@ -49,7 +50,16 @@ test('New Home Connection, existing customer: the new account opens by itself wi
   assert.match(step, /const opensForHome = Boolean\(homeBillingAddress\) && loaded && profiles\.length > 0 && !atConsumerCap && !value\.creatingNew && !value\.selectedProfileId && !value\.editingProfileId;/);
   assert.match(step, /autoOpened\.current = true;\s*openNewAccount\(true\);/);
   const addr = read('src/capabilities/Billing/HomeBillingAddress.tsx');
-  assert.match(addr, /const ticked = existing \? same === true : same !== false;/);
+  assert.match(addr, /const ticked = existing \? same === true : true;/);
   assert.match(step, /label="Bill Type"\s*disabled=\{Boolean\(homeBillingAddress\)\}\s*value=\{homeBillingAddress \? DEFAULT_BILL_TYPE/);
   assert.match(read('src/components/patterns/billingAccountModel.ts'), /DEFAULT_BILL_TYPE = 'Detailed'/);
+});
+
+test('Recommended Offers: an accepted offer is never overwritten by a reload of the offer list (first Select Offer went to Offers & Plans for a customer with no offers of their own)', () => {
+  const step = read('src/capabilities/CrossSellOffers/CrossSalesStep.tsx');
+  assert.match(step, /offers && offers\.length === 0 && value\.decision === undefined\) onChange\(\{ decision: 'none' \}\)/);
+  const sel = read('src/modules/new-connection/steps/ProductSelection.tsx');
+  assert.match(sel, /const NEW_CONNECTION_OFFER_JOURNEYS[^\n]*IN_JOURNEY_OFFERS\.filter/);
+  assert.match(sel, /journey=\{offersOnly \? HOME_OFFER_JOURNEYS : NEW_CONNECTION_OFFER_JOURNEYS\}/, 'a stable array: CrossSalesStep reloads its offers whenever the journey prop changes');
+  assert.doesNotMatch(sel, /journey=\{[^}]*\.filter\(/, 'never a new array per render');
 });
