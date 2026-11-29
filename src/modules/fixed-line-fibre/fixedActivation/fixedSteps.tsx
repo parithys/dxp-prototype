@@ -1,6 +1,6 @@
 import { HOME_ADDRESS_LABEL, NUMBER_SELECTION_LABEL, SERVICE_ADDRESS_LABEL } from '../../../data/stepLabels';
 import { simTypeStep, addressSummary, billingStep, cafSignatureStep, checkoutSummaryStep, fixedPlanSelectionStep, homeAddonsStep, paymentStep } from '../../../capabilities';
-import { InstallationAddressForm, InstallationAddressStep, NumberDevicesStep } from './FixedStepViews';
+import { FixedNumberAllocator, InstallationAddressForm, InstallationAddressStep, NumberDevicesStep } from './FixedStepViews';
 import { DeviceScanPanel } from './DeviceScan';
 import { isDeviceScanComplete, scansInJourney, serviceTypeOfOrder, validatedDevices } from './activationMode';
 import { ActivateLaterAction } from './ActivateLaterAction';
@@ -82,8 +82,10 @@ export function fixedNumberStep(): WizardStep {
     ],
     render: ({ values, setValue, goNext }) => <NumberDevicesStep values={values} setValue={setValue} goNext={goNext} />,
     isValid: (values) => Boolean(values.msisdn),
-    // No number reserved for the customer: the system allocates one and Continue passes over this page, which stays in the rail for the agent to view or change the number.
+    // Shown only when a number is reserved for the customer. With none, the system allocates one in the background (the headless allocator, as soon as the customer is identified) and Continue passes over this
+    // page without drawing it; it stays in the rail for the agent to view or change the number.
     autoPass: isFixedNumberAutoAllocated,
+    headless: ({ values, setValue }) => <FixedNumberAllocator values={values} setValue={setValue} />,
   };
 }
 

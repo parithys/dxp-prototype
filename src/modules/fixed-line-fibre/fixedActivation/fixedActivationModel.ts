@@ -1,4 +1,5 @@
 import type { NumberPickerProfile, NumberTab } from '../../../components/domain/msisdnPickerModel';
+import { autoAllocatedFreeNumber } from '../../../capabilities/NumberSelection/prepaidNumberAllocation';
 // Fixed Activation Journey (CBU): ids and value shapes. Kept apart from the New Connection model on purpose -
 // the two journeys share components, never state: their drafts, customer holds and route entries are separate.
 
@@ -96,6 +97,18 @@ export const fixedNumberPicker = (withReserved: boolean, chooseHeld: boolean = w
 });
 
 export const FIXED_NUMBER_PICKER: NumberPickerProfile = fixedNumberPicker(true);
+
+/** Whether a number in the pool is reserved for the customer with this ID number (a held number names who it is held for). */
+export const isHeldForCustomer = (n: { status?: string; reservedForQid?: string }, idNumber: string | undefined): boolean => n.status === 'Reserved' && Boolean(idNumber) && n.reservedForQid === idNumber;
+
+/**
+ * What Number Selection does for a customer: with a number reserved for them the page is shown (`held`); with none, the first Free number is allocated for them (`allocate`) and the page is passed over. Undefined `allocate` with
+ * nothing held means the Free pool is empty, so the page is shown to choose.
+ */
+export function numberDecisionFor<T extends { msisdn: string; status?: string; category?: string; reservedForQid?: string }>(pool: readonly T[], idNumber: string | undefined): { held: boolean; allocate?: T } {
+  if (pool.some((n) => isHeldForCustomer(n, idNumber))) return { held: true };
+  return { held: false, allocate: autoAllocatedFreeNumber(pool as never) as T | undefined };
+}
 
 /** A Fixed Line Number the system allocated (none was reserved for the customer): Continue passes over Number Selection, which the agent can still open to view or change it. */
 export const isFixedNumberAutoAllocated = (values: Record<string, unknown>): boolean => values.msisdnSource === 'auto' && Boolean(values.msisdn);

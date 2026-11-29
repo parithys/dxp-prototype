@@ -9,7 +9,7 @@ import { BARCODE_ICON, Button, Icon, Input, CHECK, FIBER, FWA_INDOOR, FWA_OUTDOO
 import { ServiceAddress } from '../../../capabilities';
 import type { ZsbAddressValue } from '../../../components/patterns/ZsbAddressStep';
 import { resolveFibreServiceability } from '../../../engines/fibreServiceability';
-import { fixedNumberPicker, FIXED_SERVICE_TYPES, checkIndoorUnitSerial, devicesFor, indoorUnitsInStock, normaliseIndoorUnitSerial, type FixedDevice, type IndoorUnitDetails, type FixedInstallationValue, type FixedServiceType } from './fixedActivationModel';
+import { fixedNumberPicker, numberDecisionFor, FIXED_SERVICE_TYPES, checkIndoorUnitSerial, devicesFor, indoorUnitsInStock, normaliseIndoorUnitSerial, type FixedDevice, type IndoorUnitDetails, type FixedInstallationValue, type FixedServiceType } from './fixedActivationModel';
 
 type Values = Record<string, unknown>;
 
@@ -226,6 +226,32 @@ export function IndoorUnitSerial({ values, setValue }: { values: Values; setValu
       )}
     </section>
   );
+}
+
+/**
+ * Number Selection is conditional: the page is for choosing among numbers reserved for the customer. This is its background half: once the customer is identified, with no number on the order and none reserved
+ * for them, the first Free number is allocated here (the order then carries it, and Continue passes the page over without ever drawing it). A customer with a reserved number is left alone: the page is shown,
+ * on its Reserved tab. Renders nothing.
+ */
+export function FixedNumberAllocator({ values, setValue }: { values: Values; setValue: (f: string, v: unknown) => void }) {
+  const idNumber = (values.contact as { idNumber?: string } | undefined)?.idNumber;
+  const msisdn = values.msisdn as string | undefined;
+  useEffect(() => {
+    if (msisdn || !idNumber) return;
+    let live = true;
+    void listEntities<MsisdnRecord>('fixed-line-numbers').then((all) => {
+      if (!live) return;
+      const { allocate: n } = numberDecisionFor(all as (MsisdnRecord & { reservedForQid?: string })[], idNumber);
+      if (!n) return;
+      setValue('msisdn', n.msisdn);
+      setValue('msisdnSource', 'auto');
+    });
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [msisdn, idNumber]);
+  return null;
 }
 
 // Number & Devices: with a number reserved for the customer the page is shown (Reserved, Free, Blocked, opening on Reserved). With none, a Fixed Line Number is allocated from the Free pool and the journey
