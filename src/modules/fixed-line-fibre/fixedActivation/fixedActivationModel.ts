@@ -1,5 +1,6 @@
 import type { NumberPickerProfile, NumberTab } from '../../../components/domain/msisdnPickerModel';
 import { autoAllocatedFreeNumber } from '../../../capabilities/NumberSelection/prepaidNumberAllocation';
+import { SHOW_DEMO_CONTENT } from '../../../data/synthetic/syntheticMarker';
 // Fixed Activation Journey (CBU): ids and value shapes. Kept apart from the New Connection model on purpose -
 // the two journeys share components, never state: their drafts, customer holds and route entries are separate.
 
@@ -97,6 +98,15 @@ export const fixedNumberPicker = (withReserved: boolean, chooseHeld: boolean = w
 });
 
 export const FIXED_NUMBER_PICKER: NumberPickerProfile = fixedNumberPicker(true);
+
+/**
+ * Prototype / demo assumption: the customer has NO reserved number, so Number Selection is passed over (the system allocates one). It follows the demo-content switch (`NEXT_PUBLIC_SHOW_DEMO`, on by default);
+ * a build with it off looks reservations up for real, and a customer with a reserved number is shown the page. Nothing else about the journey differs.
+ */
+export const ASSUME_NO_RESERVED_NUMBER = SHOW_DEMO_CONTENT;
+
+/** The ID number to look reservations up by: none under the demo assumption (nobody holds a number), otherwise the customer's own. */
+export const reservationLookupId = (idNumber: string | undefined): string | undefined => (ASSUME_NO_RESERVED_NUMBER ? undefined : idNumber);
 
 /** Whether a number in the pool is reserved for the customer with this ID number (a held number names who it is held for). */
 export const isHeldForCustomer = (n: { status?: string; reservedForQid?: string }, idNumber: string | undefined): boolean => n.status === 'Reserved' && Boolean(idNumber) && n.reservedForQid === idNumber;

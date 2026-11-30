@@ -129,11 +129,11 @@ export function NewConnectionWizard({
   // New Home Connection has no Contact page of its own: every New Connection journey identifies the customer on the common Contact page (/start-connection), which does the customer-level
   // checks once and leads to Recommended Offers, from where New Home starts. A home journey opened with nobody identified (the journey card, Customer 360, Sales, the home URL) therefore goes
   // there - for the existing customer's route when the customer is known. Not when it is being resumed (a Draft Order re-verifies the ID in place), when it was opened with values carried (from
-  // Check RFS or Recommended Offers), when it is already under way, or when the role cannot use the common page (it keeps this journey's own Contact page).
+  // Check RFS or Recommended Offers), when it is already under way, or when the role cannot use the common page (it keeps this journey's own Contact page), or when the order has just been submitted (submitting clears the draft, which must not read as "nobody identified" and bounce the confirmation away).
   const personaIdForEntry = useAppSelector((st) => st.persona.activePersonaId);
   const entryState = location.state as { resumeOrderId?: string; startValues?: unknown } | null;
   const homeEntryUnderway = Boolean(entryState?.resumeOrderId || entryState?.startValues || draftValues?.contact || draftOrderId || (draftStep ?? 0) > 0);
-  const redirectsToCommonContact = journey === 'home' && !isMirrorWindow && !homeEntryUnderway && Boolean(personaIdForEntry) && canUseFeature(personaIdForEntry!, COMMON_CONTACT_FEATURE);
+  const redirectsToCommonContact = journey === 'home' && !isMirrorWindow && !homeEntryUnderway && !confirmedOrder && Boolean(personaIdForEntry) && canUseFeature(personaIdForEntry!, COMMON_CONTACT_FEATURE);
   useEffect(() => {
     if (!redirectsToCommonContact) return;
     navigate(flow === 'existing' && existingCustomerId ? existingCustomerPath(existingCustomerId) : '/start-connection', { replace: true, state: { startFresh: true } });

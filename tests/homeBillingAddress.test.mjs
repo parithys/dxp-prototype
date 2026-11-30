@@ -15,14 +15,14 @@ before(async () => {
 });
 after(close);
 
-test('Billing follows Number Selection (Fibre) and SIM Selection then the Installation Address (FWA); it is shown, not passed over', () => {
+test('Billing follows Number Selection (Fibre) and SIM Selection then the Installation Address (FWA); Continue passes it over (it stays in the rail)', () => {
   const list = steps.fixedLineSteps();
   const keys = list.map((s) => s.key);
   assert.ok(keys.indexOf('billingAccount') > keys.indexOf('number'));
   assert.equal(keys.indexOf('billingAccount'), keys.indexOf('installationAddress') + 1, 'after the address it takes by default');
   assert.ok(keys.indexOf('fwaSim') < keys.indexOf('billingAccount'), 'FWA: after SIM Selection');
   assert.ok(keys.indexOf('billingAccount') < keys.indexOf('checkout'));
-  assert.equal(list.find((s) => s.key === 'billingAccount').autoPass, undefined, 'the page is shown so the agent can see the Billing Address');
+  assert.equal(list.find((s) => s.key === 'billingAccount').autoPass?.({}), true, 'passed over on the way forward; the agent can go back to it');
 });
 
 test('only Retail Sales may edit the billing address (prototype persona rule)', () => {
@@ -41,9 +41,10 @@ test('the Billing Address is the Installation Address while "Same as Installatio
   assert.equal(ba.billingAddressLine({ zone: ' ', streetNo: '' }), undefined, 'blank parts are left out');
 });
 
-test('the home billing options are opt-in: Postpaid and Prepaid still pass Billing over and show the address line they were given', () => {
+test('the home billing options are opt-in: Postpaid and Prepaid show the address line they were given; every journey, home included, passes Billing over (it stays in the rail)', () => {
   const step = fs.readFileSync('src/capabilities/Billing/step.tsx', 'utf8');
-  assert.match(step, /opts\.homeBillingAddress \? \{\} : \{ autoPass: \(\) => true \}/);
+  assert.match(step, /autoPass: \(\) => true,/);
+  assert.doesNotMatch(step, /opts\.homeBillingAddress \? \{\} : \{ autoPass/);
   const persist = fs.readFileSync('src/capabilities/Billing/persistBillingAccount.ts', 'utf8');
   assert.match(persist, /fresh\.sameAsInstallation === false \? billingAddressLine\(fresh\.billingAddress\) \?\? ctx\.addressLine : ctx\.addressLine/);
   const comp = fs.readFileSync('src/components/patterns/BillingAccountStep.tsx', 'utf8');

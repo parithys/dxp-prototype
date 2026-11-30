@@ -102,10 +102,17 @@ test('the set-top box is chosen inside the chosen bundle\'s own card: no side dr
   assert.match(picker, /const extra = selected \? slot\?\.cardExtra\?\.\(a\) : undefined;/);
 });
 
-test('the box choice reads App Only -> Lite -> Premium, starts on App Only, and asks no quantity with App Only', () => {
+test('the box choice is Lite or Premium only (the OSN App is included, so no App Only option); nothing selected is the default, and no quantity is asked without a box', () => {
   const panel = fs.readFileSync('src/capabilities/AddonsSelection/HomeIptvPanels.tsx', 'utf8');
-  assert.match(panel, /\{ key: 'none', label: 'App Only' \},\s*\{ key: 'lite', label: 'Lite' \},\s*\{ key: 'premium', label: 'Premium' \}/);
-  assert.match(panel, /stb: bundle\?\.stb\?\.included === true \? 'none' : undefined/);
+  assert.match(panel, /\{ key: 'lite', label: 'Lite' \},\s*\{ key: 'premium', label: 'Premium' \}/);
+  assert.doesNotMatch(panel, /label: 'App Only'/);
+  assert.match(panel, /active=\{selection\.stb === 'none' \? undefined : selection\.stb\}/);
+  const picker = fs.readFileSync('src/capabilities/AddonsSelection/AddonsPicker.tsx', 'utf8');
+  assert.match(picker, /a\.osnAppIncluded === true && <span className="badge badge-success mt-1">OSN App Included<\/span>/);
+  // Only the Lite Pack Free carries it (the Premium and HBB bundles do not).
+  const recs = JSON.parse(fs.readFileSync('public/mock-data/addons-discounts.json', 'utf8'));
+  assert.ok(recs.some((r) => r.osnAppIncluded));
+  assert.ok(recs.filter((r) => r.osnAppIncluded).every((r) => r.name === 'OSNTV Lite Pack Free'));
   // The Quantity row is only for a Lite or Premium box.
   assert.match(panel, /\(selection\.stb === 'lite' \|\| selection\.stb === 'premium'\) && \(\s*<div className="row gap-3">\s*<span[^>]*>Quantity/);
 });
@@ -150,4 +157,37 @@ test('"Lifetime" is not shown on add-ons: a duration appears only when the recor
   assert.equal(m.freePeriodLabel({ months: 12 }), 'Free for 12 months');
   assert.equal(m.freePeriodLabel({ days: 7 }), 'Free for 7 days');
   assert.doesNotMatch(fs.readFileSync('src/capabilities/AddonsSelection/AddonsPicker.tsx', 'utf8'), /Lifetime ·/, 'the Speed Booster toggle says Recurring');
+});
+
+test('the IPTV bundle starts as App Only wherever it was chosen (the step sets it, not only the IPTV tab), and Lite / Premium are charged', () => {
+  const step = fs.readFileSync('src/capabilities/AddonsSelection/HomeAddonsStep.tsx', 'utf8');
+  assert.match(step, /stb: offered \? 'none' : undefined/);
+  assert.match(step, /chosenBundleId === iptv\?\.bundleId\) return/);
+  // The Triple Play "OSNTV Lite Pack Free": the bundle is free, the boxes are not.
+  const rec = JSON.parse(fs.readFileSync('public/mock-data/addons-discounts.json', 'utf8')).find((r) => r.name === 'OSNTV Lite Pack Free' && r.stb);
+  assert.equal(includedStbChargeQar(rec, { enabled: true, stb: 'none' }), 0);
+  assert.ok(includedStbChargeQar(rec, { enabled: true, stb: 'lite' }) > 0);
+  assert.ok(includedStbChargeQar(rec, { enabled: true, stb: 'premium' }) > 0);
+});
+
+test('a new activation is offered no Migration or Upgrade IPTV bundle: the records name their scenario and the Add-ons page leaves those scenarios out', () => {
+  const recs = JSON.parse(fs.readFileSync('public/mock-data/addons-discounts.json', 'utf8')).filter((r) => r.addonCategory === 'IPTV');
+  // Independent expectation: which names are a migration or an upgrade.
+  const expected = { 'OSNTV Lite Migration': 'migration', 'OSNTV Lite Migration HBB': 'migration', 'OSNTV Premium upgrade': 'upgrade', 'OSNTV Premium upgrade HBB': 'upgrade' };
+  for (const r of recs) assert.equal(r.journeyScenario, expected[r.name], r.name);
+  assert.ok(recs.some((r) => !r.journeyScenario), 'the new-activation bundles remain');
+  const step = fs.readFileSync('src/capabilities/AddonsSelection/HomeAddonsStep.tsx', 'utf8');
+  assert.match(step, /NEW_ACTIVATION_EXCLUDES = \['migration', 'upgrade'\]/);
+  assert.match(step, /excludeScenarios=\{NEW_ACTIVATION_EXCLUDES\}/);
+  const picker = fs.readFileSync('src/capabilities/AddonsSelection/AddonsPicker.tsx', 'utf8');
+  assert.match(picker, /!d\.journeyScenario \|\| !excludeScenarios\?\.includes\(d\.journeyScenario\)/);
+});
+
+test('switching between Lite and Premium resets the new box type: no additional boxes, no serials carried over', () => {
+  const panel = fs.readFileSync('src/capabilities/AddonsSelection/HomeIptvPanels.tsx', 'utf8');
+  assert.match(panel, /\{ \.\.\.selection, stb: key as StbChoice, stbSerial: undefined, extraStbs: 0, extraStbSerials: undefined \}/);
+  // What the reset leaves: one box (the chosen type), no additional charge.
+  const b = { stb: { included: true, litePriceQAR: 99, premiumPriceQAR: 150 }, extraStbPriceQAR: 199 };
+  assert.equal(extraStbCount({ enabled: true, stb: 'premium', extraStbs: 0 }), 0);
+  assert.equal(extraStbChargeQar(b, { enabled: true, stb: 'premium', extraStbs: 0 }), 0);
 });

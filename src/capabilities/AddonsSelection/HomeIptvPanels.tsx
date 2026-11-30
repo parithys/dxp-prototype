@@ -47,9 +47,9 @@ export function IptvStbChoices({ bundle, selection, onChange, serials = true }: 
   const boxType = selection.stb === 'premium' ? 'Premium' : selection.stb === 'lite' ? 'Lite' : undefined;
   const boxCharge = includedStbChargeQar(bundle, selection);
   const setQuantity = (n: number) => onChange({ ...selection, extraStbs: Math.max(0, n - 1), extraStbSerials: selection.extraStbSerials?.slice(0, Math.max(0, n - 1)) });
-  // App Only (no box - the default), Lite or Premium. The boxes' own terms (free or chargeable) are charged as before and read on the order.
+  // The OSN App comes with the bundle, so App Only is not an option: no box is the default (nothing selected), and Lite or Premium is chosen on top of the App (charged by the bundle's terms).
+  // Choosing the selected box again takes it off. Switching between Lite and Premium starts the new type over: its quantity is back to the one box, with no additional boxes or serials carried across.
   const items: { key: StbChoice; label: string }[] = [
-    { key: 'none', label: 'App Only' },
     { key: 'lite', label: 'Lite' },
     { key: 'premium', label: 'Premium' },
   ];
@@ -60,8 +60,8 @@ export function IptvStbChoices({ bundle, selection, onChange, serials = true }: 
         <OptionToggle
           label="Choose STB"
           items={items}
-          active={selection.stb}
-          onChange={(key) => (key === selection.stb ? undefined : onChange({ ...selection, stb: key as StbChoice, stbSerial: undefined, ...(key === 'none' ? { extraStbs: undefined, extraStbSerials: undefined } : {}) }))}
+          active={selection.stb === 'none' ? undefined : selection.stb}
+          onChange={(key) => onChange(key === selection.stb ? { ...selection, stb: 'none', stbSerial: undefined, extraStbs: undefined, extraStbSerials: undefined } : { ...selection, stb: key as StbChoice, stbSerial: undefined, extraStbs: 0, extraStbSerials: undefined })}
         />
       </div>
       {/* A physical box is a chargeable add-on: what the chosen type costs, one-time (the Premium box on a Premium Free bundle is free). */}

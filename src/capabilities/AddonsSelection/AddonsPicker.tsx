@@ -22,6 +22,8 @@ export interface AddonProduct {
   /** The add-on's category on the Add-ons page (see addonCategories.ts). */
   /** The add-on's category on the Add-ons page (see addonCategories.ts). */
   addonCategory?: string;
+  /** The record says the OSN App comes with this IPTV bundle. */
+  osnAppIncluded?: boolean;
   /** Of several free alternatives in an exclusive group, the one that is on the order by default. */
   defaultSelected?: boolean;
   /** How long a free add-on is free for: the lifetime of the service, or a limited period. */
@@ -160,6 +162,8 @@ interface AddonsPickerProps {
   multiSimWanted?: Record<string, number>;
   /** With homeTabs: items a tab holds that are not cards in it (the Wi-Fi Extenders' units on Mesh, set by quantity), added to that tab's count. */
   tabExtraCounts?: Record<string, number>;
+  /** With source 'plan': add-ons whose record names one of these scenarios (`journeyScenario`: migration, upgrade) are left out - New Home Connection is a new activation. */
+  excludeScenarios?: string[];
   /** With homeTabs: the plan's free add-ons are selected for the agent once per plan (`doneFor` is the plan already done; `onDone` records it), and stay the agent's to deselect. */
   freeByDefault?: { doneFor: string | undefined; onDone: (planId: string) => void; /** The plan includes IPTV (Triple Play): its free IPTV add-ons are defaulted too. Otherwise IPTV is switched on first, so none is. */ iptvIncluded?: boolean };
 }
@@ -176,7 +180,7 @@ export interface AddonStatus {
   lines?: string[];
 }
 
-export function AddonsPicker({ selectedIds, onChange, selectedBilling = {}, selectedTerms = {}, onTermChange, onBillingChange, hideHeader, eligibilityContext, emptyMessage, layout = 'cards', mandatoryProducts = false, source = 'catalogue', categorized = false, homeTabs, hiddenCategories, tabSlot, appliedDiscounts, addonStatus, onOpenMultiSim, multiSimWanted, tabExtraCounts, freeByDefault }: AddonsPickerProps) {
+export function AddonsPicker({ selectedIds, onChange, selectedBilling = {}, selectedTerms = {}, onTermChange, onBillingChange, hideHeader, eligibilityContext, emptyMessage, layout = 'cards', mandatoryProducts = false, source = 'catalogue', categorized = false, homeTabs, hiddenCategories, tabSlot, appliedDiscounts, addonStatus, onOpenMultiSim, multiSimWanted, tabExtraCounts, freeByDefault, excludeScenarios }: AddonsPickerProps) {
   const [discountRecords, setDiscountRecords] = useState<AddonDiscount[]>([]);
   const wantsDiscounts = appliedDiscounts !== undefined;
   useEffect(() => {
@@ -213,11 +217,13 @@ export function AddonsPicker({ selectedIds, onChange, selectedBilling = {}, sele
     let cancelled = false;
     const load: Promise<AddonProduct[]> =
       source === 'prepaid' || source === 'plan'
-        ? listEntities<{ addonDiscountId: string; name: string; addonType: string; price: number; category: string; description?: string; planId?: string; isMandatory?: boolean; addonCategory?: string; frequentlyUsedFor?: FrequentlyUsedRule; exclusiveGroup?: string; defaultSelected?: boolean; freeFor?: FreePeriod; stb?: IptvStbTerms; extraStbPriceQAR?: number; lockInMonths?: number; billingOptions?: AddonBillingOption[]; termOptions?: AddonTermOption[]; extender?: boolean }>('addons-discounts')
+        ? listEntities<{ addonDiscountId: string; name: string; addonType: string; price: number; category: string; description?: string; planId?: string; isMandatory?: boolean; addonCategory?: string; frequentlyUsedFor?: FrequentlyUsedRule; exclusiveGroup?: string; defaultSelected?: boolean; freeFor?: FreePeriod; stb?: IptvStbTerms; extraStbPriceQAR?: number; osnAppIncluded?: boolean; journeyScenario?: string; lockInMonths?: number; billingOptions?: AddonBillingOption[]; termOptions?: AddonTermOption[]; extender?: boolean }>('addons-discounts')
             .then((all) =>
               all
                 .filter((d) => d.category === 'Paid Add-on' && d.planId === eligibilityContext?.planId)
-                .map((d) => ({ productId: d.addonDiscountId, name: d.name, type: d.addonType, mrcQAR: d.price, description: d.description, addonCategory: d.addonCategory, mandatory: mandatoryProducts && d.isMandatory === true, ...(homeTabs ? { frequentlyUsedFor: d.frequentlyUsedFor, exclusiveGroup: d.exclusiveGroup, defaultSelected: d.defaultSelected, freeFor: d.freeFor, stb: d.stb, extraStbPriceQAR: d.extraStbPriceQAR, lockInMonths: d.lockInMonths, billingOptions: d.billingOptions, termOptions: d.termOptions, extender: d.extender } : {}) }))
+                // A bundle made for another scenario (a migration or an upgrade of an existing service) is not offered to a journey that does not name it.
+                .filter((d) => !d.journeyScenario || !excludeScenarios?.includes(d.journeyScenario))
+                .map((d) => ({ productId: d.addonDiscountId, name: d.name, type: d.addonType, mrcQAR: d.price, description: d.description, addonCategory: d.addonCategory, mandatory: mandatoryProducts && d.isMandatory === true, ...(homeTabs ? { frequentlyUsedFor: d.frequentlyUsedFor, exclusiveGroup: d.exclusiveGroup, defaultSelected: d.defaultSelected, freeFor: d.freeFor, stb: d.stb, extraStbPriceQAR: d.extraStbPriceQAR, osnAppIncluded: d.osnAppIncluded, lockInMonths: d.lockInMonths, billingOptions: d.billingOptions, termOptions: d.termOptions, extender: d.extender } : {}) }))
             )
         : listEntities<AddonProduct>('products').then((all) => all.filter((p) => p.type === 'Add-on'));
     load
@@ -431,6 +437,8 @@ export function AddonsPicker({ selectedIds, onChange, selectedBilling = {}, sele
                   {/* The Add-ons page names an add-on by what it gives ("2.5 GB full-speed data"); elsewhere the name leads and the description follows. */}
                   <p className="title title-md font-semibold leading-snug">{namedByContent ? a.description ?? a.name : a.name}</p>
                   {!namedByContent && a.description && <p className="caption-secondary">{a.description}</p>}
+                  {/* A bundle whose record says the OSN App comes with it (the Triple Play Lite Pack Free): it is not a choice, so it is said here, not offered. */}
+                  {homeTabs && a.osnAppIncluded === true && <span className="badge badge-success mt-1">OSN App Included</span>}
                   {!(homeTabs && isFreeAddon(a)) && addonChargeType(a, source === 'prepaid' ? 'prepaid' : 'catalogue', billing) && <p className="mt-1 caption-muted">{addonChargeType(a, source === 'prepaid' ? 'prepaid' : 'catalogue', billing)}</p>}
                   {/* A free add-on says how long it is free for: its lifetime, or a limited period. */}
                   {homeTabs && isFreeAddon(a) && freePeriodLabel(a.freeFor) && <p className="mt-1 caption-muted">{freePeriodLabel(a.freeFor)}</p>}

@@ -36,6 +36,9 @@ export interface HomeAddonsStepProps {
 // The Add-ons page of a home journey, the same page as the postpaid one - the plan's add-ons under category tabs with a search, Paid and Free side by side - over the add-ons the home
 // plan carries (addons-discounts for the plan), charged monthly. A bill limit and service options are mobile line settings: a home connection has neither. The IPTV tab adds an enable
 // switch, then the bundle plans, then the set-top box questions (engines/homeIptv.ts).
+/** The Add-ons page is New Home Connection's: a new activation, so the bundles made for a migration or an upgrade are not offered. */
+const NEW_ACTIVATION_EXCLUDES = ['migration', 'upgrade'];
+
 export function HomeAddonsStep({ planId, addonIds = [], onAddonsChange, addonBilling, onBillingChange, addonTerms, onTermsChange, iptv, onIptvChange, extenders, onExtendersChange, deviceSerials = true, freeByDefault, emptyMessage = 'No add-ons available for this plan' }: HomeAddonsStepProps) {
   const products = useEntityRecords<{ productId: string; type?: string; iptvIncluded?: boolean; freeExtenders?: number }>('products');
   const plan = products?.find((p) => p.productId === planId);
@@ -54,6 +57,18 @@ export function HomeAddonsStep({ planId, addonIds = [], onAddonsChange, addonBil
     if (staleIptv) onIptvChange?.({ enabled: false });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [staleIptv]);
+  // The IPTV bundle on the order starts as App Only, wherever it came from: a plan's free bundle selected for the agent never meets the IPTV tab's box choices, and a bundle taken off and added again
+  // starts over rather than keeping an earlier Lite or Premium choice. Lite and Premium are the agent's choice, and charged.
+  const iptvRecords = useEntityRecords<{ addonDiscountId: string; planId?: string; addonCategory?: string; stb?: { included?: boolean } }>('addons-discounts');
+  const chosenBundle = iptvRecords?.find((d) => d.planId === planId && d.addonCategory === 'IPTV' && addonIds.includes(d.addonDiscountId));
+  const chosenBundleId = chosenBundle?.addonDiscountId;
+  const iptvActive = triple || Boolean(iptv?.enabled);
+  useEffect(() => {
+    if (!iptvRecords || !iptvActive || !onIptvChange || chosenBundleId === iptv?.bundleId) return;
+    const offered = chosenBundle?.stb?.included === true;
+    onIptvChange({ ...(iptv ?? { enabled: true }), enabled: true, ...(triple ? { planIncluded: true } : {}), bundleId: chosenBundleId, stbOffered: chosenBundleId ? offered : undefined, stb: offered ? 'none' : undefined, stbSerial: undefined, extraStbs: undefined, extraStbSerials: undefined });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chosenBundleId, iptvActive, Boolean(iptvRecords)]);
   if (!planId) return <p className="muted-body">Select a plan first - its add-ons appear here.</p>;
   const selection: HomeIptvSelection = triple ? { ...iptv, enabled: true, planIncluded: true } : iptv ?? { enabled: false };
   const tabSlot = (tab: string, addons: AddonProduct[]): AddonTabSlot | undefined => {
@@ -87,7 +102,7 @@ export function HomeAddonsStep({ planId, addonIds = [], onAddonsChange, addonBil
   };
   return (
     <section aria-label="Add-ons" className="space-y-3 min-w-0">
-      <AddonsPicker selectedIds={addonIds} onChange={onAddonsChange} hideHeader layout="rows" categorized homeTabs={dual ? HOME_ADDON_TABS.filter((t) => t !== 'IPTV') : HOME_ADDON_TABS} hiddenCategories={dual ? ['IPTV'] : undefined} tabSlot={tabSlot} freeByDefault={freeByDefault && { ...freeByDefault, iptvIncluded: triple }} tabExtraCounts={{ Mesh: Math.max(0, Math.floor(extenders?.quantity ?? plan?.freeExtenders ?? 0)) }} selectedBilling={addonBilling} onBillingChange={onBillingChange} selectedTerms={addonTerms} onTermChange={onTermsChange} source="plan" emptyMessage={emptyMessage} eligibilityContext={{ planId }} />
+      <AddonsPicker selectedIds={addonIds} onChange={onAddonsChange} hideHeader layout="rows" categorized homeTabs={dual ? HOME_ADDON_TABS.filter((t) => t !== 'IPTV') : HOME_ADDON_TABS} hiddenCategories={dual ? ['IPTV'] : undefined} tabSlot={tabSlot} freeByDefault={freeByDefault && { ...freeByDefault, iptvIncluded: triple }} tabExtraCounts={{ Mesh: Math.max(0, Math.floor(extenders?.quantity ?? plan?.freeExtenders ?? 0)) }} selectedBilling={addonBilling} onBillingChange={onBillingChange} selectedTerms={addonTerms} onTermChange={onTermsChange} source="plan" excludeScenarios={NEW_ACTIVATION_EXCLUDES} emptyMessage={emptyMessage} eligibilityContext={{ planId }} />
     </section>
   );
 }

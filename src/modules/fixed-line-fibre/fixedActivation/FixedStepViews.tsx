@@ -9,7 +9,7 @@ import { BARCODE_ICON, Button, Icon, Input, CHECK, FIBER, FWA_INDOOR, FWA_OUTDOO
 import { ServiceAddress } from '../../../capabilities';
 import type { ZsbAddressValue } from '../../../components/patterns/ZsbAddressStep';
 import { resolveFibreServiceability } from '../../../engines/fibreServiceability';
-import { fixedNumberPicker, numberDecisionFor, FIXED_SERVICE_TYPES, checkIndoorUnitSerial, devicesFor, indoorUnitsInStock, normaliseIndoorUnitSerial, type FixedDevice, type IndoorUnitDetails, type FixedInstallationValue, type FixedServiceType } from './fixedActivationModel';
+import { fixedNumberPicker, numberDecisionFor, reservationLookupId, FIXED_SERVICE_TYPES, checkIndoorUnitSerial, devicesFor, indoorUnitsInStock, normaliseIndoorUnitSerial, type FixedDevice, type IndoorUnitDetails, type FixedInstallationValue, type FixedServiceType } from './fixedActivationModel';
 
 type Values = Record<string, unknown>;
 
@@ -241,7 +241,7 @@ export function FixedNumberAllocator({ values, setValue }: { values: Values; set
     let live = true;
     void listEntities<MsisdnRecord>('fixed-line-numbers').then((all) => {
       if (!live) return;
-      const { allocate: n } = numberDecisionFor(all as (MsisdnRecord & { reservedForQid?: string })[], idNumber);
+      const { allocate: n } = numberDecisionFor(all as (MsisdnRecord & { reservedForQid?: string })[], reservationLookupId(idNumber));
       if (!n) return;
       setValue('msisdn', n.msisdn);
       setValue('msisdnSource', 'auto');
@@ -270,7 +270,7 @@ export function NumberDevicesStep({ values, setValue, goNext }: { values: Values
   }, []);
   // A number already reserved for the customer is not replaced by a new allocation: the agent is shown the number selection (on its Reserved tab) to choose from. With none held, the first available
   // Free number is allocated whenever the order has none (on opening, or after the agent clears a chosen number).
-  const customerIdNumber = (values.contact as { idNumber?: string } | undefined)?.idNumber;
+  const customerIdNumber = reservationLookupId((values.contact as { idNumber?: string } | undefined)?.idNumber);
   const [heldForCustomer, setHeldForCustomer] = useState(false);
   // Opened with no number (the agent arriving forward): with none reserved the system allocates one and moves straight on, so the page is never shown. Opened with a number (the agent coming back to
   // view or change it) the page stays. Fixed when the step opens: clearing the number later must not move the agent on.

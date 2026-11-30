@@ -119,6 +119,16 @@ test('Number Selection is conditional: only a customer with a number reserved fo
   assert.equal(model.isHeldForCustomer({ status: 'Reserved', reservedForQid: 'A' }, undefined), false, 'no ID, no holder');
 });
 
+test('prototype assumption: no customer has a reserved number, so the lookup uses no ID; without the assumption the customer\'s own ID is looked up (the journey stays conditional)', () => {
+  assert.equal(model.ASSUME_NO_RESERVED_NUMBER, true, 'on by default (the demo build)');
+  assert.equal(model.reservationLookupId('29000000000001'), undefined);
+  const holder = pool.find((n) => n.status === 'Reserved' && n.reservedForQid);
+  assert.equal(model.numberDecisionFor(pool, model.reservationLookupId(holder.reservedForQid)).held, false, 'the holder is passed over under the assumption');
+  assert.equal(model.numberDecisionFor(pool, holder.reservedForQid).held, true, 'the rule itself is unchanged');
+  const src = fs.readFileSync('src/modules/fixed-line-fibre/fixedActivation/fixedActivationModel.ts', 'utf8');
+  assert.match(src, /ASSUME_NO_RESERVED_NUMBER \? undefined : idNumber/);
+});
+
 test('the step passes itself over from a background allocator, never by drawing the page first', async () => {
   const steps = await load('/src/modules/fixed-line-fibre/fixedActivation/fixedSteps.tsx');
   const step = steps.fixedLineSteps().find((s) => s.key === 'number');

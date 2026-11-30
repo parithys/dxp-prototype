@@ -35,8 +35,8 @@ export function billingStep(
     /** The journey the agent started, which decides the account type (default postpaid); a function when one wizard serves several products. */
     journey?: BillingJourney | ((values: Record<string, unknown>) => BillingJourney);
     /**
-     * New Home Connection: the page is shown (not passed over), a new account's Billing Address is "Same as Installation Address" unless the agent - a persona that may edit it - gives another, and an
-     * existing account's address is edited only by such a persona. Off: the page is what it always was.
+     * New Home Connection: a new account's Billing Address is "Same as Installation Address" unless the agent - a persona that may edit it - gives another, and an existing account's address is edited
+     * only by such a persona. The page is passed over like every other journey's (the resolver picks or creates the account); it stays in the rail, and going back opens it. Off: the page is what it always was.
      */
     homeBillingAddress?: boolean;
   } = {}
@@ -48,7 +48,7 @@ export function billingStep(
     // reported as a problem): BillingAccountAutoResolver, mounted by the wizard for this step wherever the journey enters it (a journey that skips
     // Product Selection included). A new account takes the default credit limit for the segment (the agent's choice, if any, still wins). The step
     // stays in the rail, so the agent can go back to change the profile or choose a different credit limit.
-    ...(opts.homeBillingAddress ? {} : { autoPass: () => true }),
+    autoPass: () => true,
     headless: ({ values, setValue }) => {
       const contact = values.contact as GuidedContactValue | undefined;
       if (!contact?.moiResult) return null;
