@@ -9,7 +9,7 @@ import { BARCODE_ICON, Button, Icon, Input, CHECK, FIBER, FWA_INDOOR, FWA_OUTDOO
 import { ServiceAddress } from '../../../capabilities';
 import type { ZsbAddressValue } from '../../../components/patterns/ZsbAddressStep';
 import { resolveFibreServiceability } from '../../../engines/fibreServiceability';
-import { fixedNumberPicker, FIXED_SERVICE_TYPES, checkIndoorUnitSerial, devicesFor, indoorUnitsInStock, normaliseIndoorUnitSerial, type FixedDevice, type IndoorUnitDetails, type FixedInstallationValue, type FixedServiceType } from './fixedActivationModel';
+import { fixedNumberPicker, numberDecisionFor, reservationLookupId, FIXED_SERVICE_TYPES, checkIndoorUnitSerial, devicesFor, indoorUnitsInStock, normaliseIndoorUnitSerial, type FixedDevice, type IndoorUnitDetails, type FixedInstallationValue, type FixedServiceType } from './fixedActivationModel';
 
 type Values = Record<string, unknown>;
 
@@ -228,6 +228,32 @@ export function IndoorUnitSerial({ values, setValue }: { values: Values; setValu
   );
 }
 
+/**
+ * Number Selection is conditional: the page is for choosing among numbers reserved for the customer. This is its background half: once the customer is identified, with no number on the order and none reserved
+ * for them, the first Free number is allocated here (the order then carries it, and Continue passes the page over without ever drawing it). A customer with a reserved number is left alone: the page is shown,
+ * on its Reserved tab. Renders nothing.
+ */
+export function FixedNumberAllocator({ values, setValue }: { values: Values; setValue: (f: string, v: unknown) => void }) {
+  const idNumber = (values.contact as { idNumber?: string } | undefined)?.idNumber;
+  const msisdn = values.msisdn as string | undefined;
+  useEffect(() => {
+    if (msisdn || !idNumber) return;
+    let live = true;
+    void listEntities<MsisdnRecord>('fixed-line-numbers').then((all) => {
+      if (!live) return;
+      const { allocate: n } = numberDecisionFor(all as (MsisdnRecord & { reservedForQid?: string })[], reservationLookupId(idNumber));
+      if (!n) return;
+      setValue('msisdn', n.msisdn);
+      setValue('msisdnSource', 'auto');
+    });
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [msisdn, idNumber]);
+  return null;
+}
+
 // Number & Devices: with a number reserved for the customer the page is shown (Reserved, Free, Blocked, opening on Reserved). With none, a Fixed Line Number is allocated from the Free pool and the journey
 // moves straight on. The agent can come back to view it or, if the customer wants a different one, choose another (the same capability as Mobile Postpaid, over the Fixed Line Number pool, Free and Blocked only). The devices that follow from the service type are
 // recorded on the order (not listed on this page).
@@ -244,7 +270,7 @@ export function NumberDevicesStep({ values, setValue, goNext }: { values: Values
   }, []);
   // A number already reserved for the customer is not replaced by a new allocation: the agent is shown the number selection (on its Reserved tab) to choose from. With none held, the first available
   // Free number is allocated whenever the order has none (on opening, or after the agent clears a chosen number).
-  const customerIdNumber = (values.contact as { idNumber?: string } | undefined)?.idNumber;
+  const customerIdNumber = reservationLookupId((values.contact as { idNumber?: string } | undefined)?.idNumber);
   const [heldForCustomer, setHeldForCustomer] = useState(false);
   // Opened with no number (the agent arriving forward): with none reserved the system allocates one and moves straight on, so the page is never shown. Opened with a number (the agent coming back to
   // view or change it) the page stays. Fixed when the step opens: clearing the number later must not move the agent on.

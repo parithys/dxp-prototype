@@ -1,3 +1,4 @@
+import { demoSlotTaken } from '../../data/synthetic/demoSlotAvailability';
 import { isWorkingDay } from '../../data/portInRules';
 
 // The rules of the installation Appointment Booking, apart from how it is drawn.
@@ -26,7 +27,7 @@ export interface BookedAppointment {
 
 export const CLUSTERS = ['West Bay Cluster', 'Al Sadd Cluster', 'Pearl Cluster'];
 export const TIME_SLOTS = ['08:00-10:00', '10:00-12:00', '12:00-14:00', '14:00-16:00', '16:00-18:00'];
-/** Technicians per slot: a slot is full once this many appointments are booked in it. */
+/** A slot is full (fully booked) once this many appointments are booked in it. */
 export const SLOT_CAPACITY = 5;
 /** The earliest bookable date is this many days from today (moved on to a working day). */
 export const LEAD_TIME_DAYS = 3;
@@ -70,6 +71,23 @@ export function earliestDate(today: string = todayIso()): string {
   return d;
 }
 
+/** The arrows move the date strip by this many working days. */
+export const DATE_STRIP_STEP = 3;
+
+/** Every working day the booking can use: from the earliest the SLA allows up to MAX_DAYS_AHEAD days from today. Nothing earlier is ever listed. */
+export function bookableDays(today: string = todayIso()): string[] {
+  const last = addDaysIso(today, MAX_DAYS_AHEAD);
+  const days: string[] = [];
+  for (let d = earliestDate(today); d <= last; d = addDaysIso(d, 1)) if (isWorkingDay(d)) days.push(d);
+  return days;
+}
+
+/** The strip's window of `DATE_STRIP_DAYS` days from `offset`, the offset kept inside the bookable days (never before the first available date). */
+export function stripWindow(days: readonly string[], offset: number): { start: number; dates: string[] } {
+  const start = Math.max(0, Math.min(offset, Math.max(0, days.length - DATE_STRIP_DAYS)));
+  return { start, dates: days.slice(start, start + DATE_STRIP_DAYS) };
+}
+
 /** `count` working days from `from` (inclusive), the date strip. */
 export function workingDaysFrom(from: string, count: number = DATE_STRIP_DAYS): string[] {
   const days: string[] = [];
@@ -106,17 +124,15 @@ export const slotLabel = (slot: string) => slot.replace('-', ' - ');
 export const bookedIn = (existing: BookedAppointment[], cluster: string, date: string, slot: string) =>
   existing.filter((a) => a.cluster === cluster && a.appointmentDate === date && a.timeSlot === slot).length;
 
-export const isSlotFull = (existing: BookedAppointment[], cluster: string, date: string, slot: string) => bookedIn(existing, cluster, date, slot) >= SLOT_CAPACITY;
+export const isSlotFull = (existing: BookedAppointment[], cluster: string, date: string, slot: string) =>
+  bookedIn(existing, cluster, date, slot) >= SLOT_CAPACITY || demoSlotTaken(cluster, date, slot, TIME_SLOTS.indexOf(slot));
 
 /** How many of the day's time slots can still be booked in the cluster. */
 export const bookableSlots = (existing: BookedAppointment[], cluster: string, date: string) =>
   TIME_SLOTS.filter((s) => !isSlotFull(existing, cluster, date, s)).length;
 
-/** The technicians still free in the chosen slot, or in the day's emptiest slot while none is chosen. */
-export function techniciansAvailable(existing: BookedAppointment[], cluster: string, date: string, slot?: string): number {
-  const free = (s: string) => SLOT_CAPACITY - bookedIn(existing, cluster, date, s);
-  return slot ? free(slot) : Math.max(...TIME_SLOTS.map(free));
-}
+/** The day has no slot left in the cluster: it cannot be chosen. */
+export const isDayFull = (existing: BookedAppointment[], cluster: string, date: string) => bookableSlots(existing, cluster, date) === 0;
 
 // ---- the customer's own request ---------------------------------------------------------------------------------------------
 

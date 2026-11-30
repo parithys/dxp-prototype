@@ -88,7 +88,8 @@
     "fupGB": 1000,
     "lockInMonths": 12,
     "disconnectionFeeQAR": 800,
-    "freeExtenders": 4
+    "freeExtenders": 4,
+    "fwaType": "outdoor"
   },
   {
     "productId": "PROD-201",
@@ -841,7 +842,11 @@
     "addonStatus": "Confirmed",
     "pricing": "paid",
     "_note": "Add-ons catalogue from the business workbook Addons.xlsx (2026-10-25), by category (Local Data, Local Minutes, International, Roaming, Combo, Others). mrcQAR is the price in QAR where the workbook gives a fixed QR amount, otherwise 0 with priceLabel carrying the workbook's own wording (TBC, Plan-based, Plan-dependent, QR 10 after promotional period ...); pricing is 'free' only where the workbook says included with an eligible plan. addonStatus is the workbook's, unchanged; the workbook's validity is not carried (a postpaid add-on is monthly, so validity does not apply). A prepaid-only add-on (Local Minutes Booster) is not in this postpaid catalogue. Plan restrictions the workbook words in text (Essential / Extra / Unlimited plans) are not applied: the products carry no plan-family field.",
-    "pricingModel": "standard"
+    "pricingModel": "standard",
+    "frequentlyUsedFor": {
+      "allCustomers": true
+    },
+    "_frequentlyUsedNote": "Shown under Frequently Used for every customer (2026-11-29, demo data): the one representative add-on of its category, so the tab spans every category. The business names the real pairings; replace this block when it does."
   },
   {
     "productId": "PROD-161",
@@ -951,7 +956,11 @@
     "addonCategory": "Local Minutes",
     "addonStatus": "Confirmed, Postpaid",
     "pricing": "paid",
-    "pricingModel": "standard"
+    "pricingModel": "standard",
+    "frequentlyUsedFor": {
+      "allCustomers": true
+    },
+    "_frequentlyUsedNote": "Shown under Frequently Used for every customer (2026-11-29, demo data): the one representative add-on of its category, so the tab spans every category. The business names the real pairings; replace this block when it does."
   },
   {
     "productId": "PROD-168",
@@ -994,7 +1003,11 @@
     "description": "40 international minutes",
     "addonCategory": "International",
     "addonStatus": "Confirmed",
-    "pricing": "paid"
+    "pricing": "paid",
+    "frequentlyUsedFor": {
+      "allCustomers": true
+    },
+    "_frequentlyUsedNote": "Shown under Frequently Used for every customer (2026-11-29, demo data): the one representative add-on of its category, so the tab spans every category. The business names the real pairings; replace this block when it does."
   },
   {
     "productId": "PROD-172",
@@ -1072,7 +1085,11 @@
     "description": "500 MB roaming data and 30 roaming minutes",
     "addonCategory": "Roaming",
     "addonStatus": "Confirmed",
-    "pricing": "paid"
+    "pricing": "paid",
+    "frequentlyUsedFor": {
+      "allCustomers": true
+    },
+    "_frequentlyUsedNote": "Shown under Frequently Used for every customer (2026-11-29, demo data): the one representative add-on of its category, so the tab spans every category. The business names the real pairings; replace this block when it does."
   },
   {
     "productId": "PROD-179",
@@ -1563,7 +1580,11 @@
         "priceQAR": 15
       }
     ],
-    "_note": "Demo add-on so every charging frequency is shown in this category (like PROD-250): billingFrequency is the default (weekly), billingOptions are the choices offered to the agent (monthly / weekly / one-time)."
+    "_note": "Demo add-on so every charging frequency is shown in this category (like PROD-250): billingFrequency is the default (weekly), billingOptions are the choices offered to the agent (monthly / weekly / one-time).",
+    "frequentlyUsedFor": {
+      "allCustomers": true
+    },
+    "_frequentlyUsedNote": "Shown under Frequently Used for every customer (2026-11-29, demo data): the one representative add-on of its category, so the tab spans every category. The business names the real pairings; replace this block when it does."
   },
   {
     "productId": "PROD-257",
@@ -1590,7 +1611,11 @@
         "priceQAR": 15
       }
     ],
-    "_note": "Demo add-on so every charging frequency is shown in this category (like PROD-250): billingFrequency is the default (weekly), billingOptions are the choices offered to the agent (monthly / weekly / one-time)."
+    "_note": "Demo add-on so every charging frequency is shown in this category (like PROD-250): billingFrequency is the default (weekly), billingOptions are the choices offered to the agent (monthly / weekly / one-time).",
+    "frequentlyUsedFor": {
+      "allCustomers": true
+    },
+    "_frequentlyUsedNote": "Shown under Frequently Used for every customer (2026-11-29, demo data): the one representative add-on of its category, so the tab spans every category. The business names the real pairings; replace this block when it does."
   },
   {
     "productId": "PROD-310",
@@ -1963,7 +1988,8 @@
     "disconnectionFeeQAR": 600,
     "offer": true,
     "_note": "Demo catalogue entry (2026-11-22): sample home plan so the Offers & Plans page has a full catalogue to page through; not a record from the workbooks.",
-    "freeExtenders": 2
+    "freeExtenders": 2,
+    "fwaType": "indoor"
   },
   {
     "productId": "PROD-441",
@@ -1976,7 +2002,8 @@
     "disconnectionFeeQAR": 600,
     "offer": true,
     "_note": "Demo catalogue entry (2026-11-22): sample home plan so the Offers & Plans page has a full catalogue to page through; not a record from the workbooks.",
-    "freeExtenders": 4
+    "freeExtenders": 4,
+    "fwaType": "indoor"
   },
   {
     "productId": "PROD-450",
@@ -1988,7 +2015,8 @@
     "lockInMonths": 12,
     "disconnectionFeeQAR": 600,
     "_note": "Demo catalogue entry (2026-11-22): sample home plan so the Offers & Plans page has a full catalogue to page through; not a record from the workbooks.",
-    "freeExtenders": 2
+    "freeExtenders": 2,
+    "fwaType": "indoor"
   },
   {
     "productId": "PROD-451",
@@ -2000,7 +2028,8 @@
     "lockInMonths": 12,
     "disconnectionFeeQAR": 600,
     "_note": "Demo catalogue entry (2026-11-22): sample home plan so the Offers & Plans page has a full catalogue to page through; not a record from the workbooks.",
-    "freeExtenders": 2
+    "freeExtenders": 2,
+    "fwaType": "indoor"
   },
   {
     "productId": "PROD-452",
@@ -2012,7 +2041,8 @@
     "lockInMonths": 12,
     "disconnectionFeeQAR": 600,
     "_note": "Demo catalogue entry (2026-11-22): sample home plan so the Offers & Plans page has a full catalogue to page through; not a record from the workbooks.",
-    "freeExtenders": 2
+    "freeExtenders": 2,
+    "fwaType": "outdoor"
   },
   {
     "productId": "PROD-453",
@@ -2024,7 +2054,8 @@
     "lockInMonths": 24,
     "disconnectionFeeQAR": 800,
     "_note": "Demo catalogue entry (2026-11-22): sample home plan so the Offers & Plans page has a full catalogue to page through; not a record from the workbooks.",
-    "freeExtenders": 2
+    "freeExtenders": 2,
+    "fwaType": "outdoor"
   },
   {
     "productId": "PROD-454",
@@ -2036,7 +2067,8 @@
     "lockInMonths": 24,
     "disconnectionFeeQAR": 800,
     "_note": "Demo catalogue entry (2026-11-22): sample home plan so the Offers & Plans page has a full catalogue to page through; not a record from the workbooks.",
-    "freeExtenders": 4
+    "freeExtenders": 4,
+    "fwaType": "outdoor"
   },
   {
     "productId": "PROD-455",
@@ -2048,6 +2080,7 @@
     "lockInMonths": 24,
     "disconnectionFeeQAR": 800,
     "_note": "Demo catalogue entry (2026-11-22): sample home plan so the Offers & Plans page has a full catalogue to page through; not a record from the workbooks.",
-    "freeExtenders": 4
+    "freeExtenders": 4,
+    "fwaType": "outdoor"
   }
 ]

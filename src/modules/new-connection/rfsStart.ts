@@ -20,7 +20,7 @@ export interface RfsHandOff {
   kidInUse?: ExistingService;
   /** How the connection is activated, chosen on Check RFS (its Activate / Field Engineer buttons): kept in the draft as `activationMode`. Absent: Field Engineer. */
   activation?: 'instant' | 'field';
-  address: { zone: string; streetNo: string; buildingNo: string; aptFlatUnit?: string; city?: string };
+  address: { zone: string; streetNo: string; buildingNo: string; aptFlatUnit?: string; city?: string; /** The Address Description the agent gave on Check RFS once the location was identified. */ addressLine?: string };
 }
 
 /** What a result carries in the draft (values.rfsCheck): the journey's mark that Check RFS ran, and what it found. */
@@ -55,7 +55,7 @@ export function rfsDraftValues(h: RfsHandOff): Record<string, unknown> {
   const { address: _address, activation, ...check } = h;
   return {
     // The check's `city` is the building's area: it is the address's Area, not its (optional) City.
-    address: { zone: h.address.zone, streetNo: h.address.streetNo, buildingNo: h.address.buildingNo, aptFlatUnit: h.address.aptFlatUnit, area: h.address.city },
+    address: { zone: h.address.zone, streetNo: h.address.streetNo, buildingNo: h.address.buildingNo, aptFlatUnit: h.address.aptFlatUnit, area: h.address.city, ...(h.address.addressLine?.trim() ? { addressLine: h.address.addressLine.trim() } : {}) },
     product: 'fixed-line',
     homeProduct: homeProductOfRfs(h.service),
     installation,

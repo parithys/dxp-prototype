@@ -1,4 +1,6 @@
 import type { NumberPickerProfile, NumberTab } from '../../../components/domain/msisdnPickerModel';
+import { autoAllocatedFreeNumber } from '../../../capabilities/NumberSelection/prepaidNumberAllocation';
+import { SHOW_DEMO_CONTENT } from '../../../data/synthetic/syntheticMarker';
 // Fixed Activation Journey (CBU): ids and value shapes. Kept apart from the New Connection model on purpose -
 // the two journeys share components, never state: their drafts, customer holds and route entries are separate.
 
@@ -53,18 +55,23 @@ export const normaliseIndoorUnitSerial = (serial: string): string => serial.trim
 export type IndoorUnitCheck = { ok: true; details: IndoorUnitDetails } | { ok: false; error: string };
 
 /** Whether a serial is an Indoor Unit in stock: it must be in the inventory, be an Indoor Unit (not another device) and not already assigned. */
-export function checkIndoorUnitSerial(serial: string, devices: readonly IndoorUnitDetails[]): IndoorUnitCheck {
+export const OUTDOOR_UNIT_DEVICE_TYPE = 'Outdoor ODU';
+/** The CPE an FWA service takes: an Indoor Unit for FWA Indoor, an Outdoor Unit for FWA Outdoor. */
+export const cpeTypeOfService = (values: Record<string, unknown>): string =>
+  (values.installation as FixedInstallationValue | undefined)?.serviceType === 'fwa-outdoor' ? OUTDOOR_UNIT_DEVICE_TYPE : INDOOR_UNIT_DEVICE_TYPE;
+
+export function checkIndoorUnitSerial(serial: string, devices: readonly IndoorUnitDetails[], deviceType: string = INDOOR_UNIT_DEVICE_TYPE): IndoorUnitCheck {
   const s = normaliseIndoorUnitSerial(serial);
   if (!s) return { ok: false, error: 'Indoor Unit Serial Number is required.' };
   const found = devices.find((d) => d.serialNumber.toUpperCase() === s);
   if (!found) return { ok: false, error: 'Indoor Unit Serial Number not found in inventory.' };
-  if (found.deviceType !== INDOOR_UNIT_DEVICE_TYPE) return { ok: false, error: `This serial is a ${found.deviceType}, not an Indoor Unit.` };
+  if (found.deviceType !== deviceType) return { ok: false, error: `This serial is a ${found.deviceType}, not ${deviceType === INDOOR_UNIT_DEVICE_TYPE ? 'an Indoor Unit' : 'an Outdoor Unit'}.` };
   if (found.stockStatus !== IN_STOCK) return { ok: false, error: `This Indoor Unit is already assigned (${found.stockStatus}).` };
   return { ok: true, details: found };
 }
 
 /** The Indoor Units in stock, which a barcode scan can return. */
-export const indoorUnitsInStock = (devices: readonly IndoorUnitDetails[]): IndoorUnitDetails[] => devices.filter((d) => d.deviceType === INDOOR_UNIT_DEVICE_TYPE && d.stockStatus === IN_STOCK);
+export const indoorUnitsInStock = (devices: readonly IndoorUnitDetails[], deviceType: string = INDOOR_UNIT_DEVICE_TYPE): IndoorUnitDetails[] => devices.filter((d) => d.deviceType === deviceType && d.stockStatus === IN_STOCK);
 
 /** The order's Indoor Unit is complete when the serial in the field is one the inventory check accepted. */
 export const isIndoorUnitValid = (values: Record<string, unknown>): boolean => {
@@ -91,6 +98,27 @@ export const fixedNumberPicker = (withReserved: boolean, chooseHeld: boolean = w
 });
 
 export const FIXED_NUMBER_PICKER: NumberPickerProfile = fixedNumberPicker(true);
+
+/**
+ * Prototype / demo assumption: the customer has NO reserved number, so Number Selection is passed over (the system allocates one). It follows the demo-content switch (`NEXT_PUBLIC_SHOW_DEMO`, on by default);
+ * a build with it off looks reservations up for real, and a customer with a reserved number is shown the page. Nothing else about the journey differs.
+ */
+export const ASSUME_NO_RESERVED_NUMBER = SHOW_DEMO_CONTENT;
+
+/** The ID number to look reservations up by: none under the demo assumption (nobody holds a number), otherwise the customer's own. */
+export const reservationLookupId = (idNumber: string | undefined): string | undefined => (ASSUME_NO_RESERVED_NUMBER ? undefined : idNumber);
+
+/** Whether a number in the pool is reserved for the customer with this ID number (a held number names who it is held for). */
+export const isHeldForCustomer = (n: { status?: string; reservedForQid?: string }, idNumber: string | undefined): boolean => n.status === 'Reserved' && Boolean(idNumber) && n.reservedForQid === idNumber;
+
+/**
+ * What Number Selection does for a customer: with a number reserved for them the page is shown (`held`); with none, the first Free number is allocated for them (`allocate`) and the page is passed over. Undefined `allocate` with
+ * nothing held means the Free pool is empty, so the page is shown to choose.
+ */
+export function numberDecisionFor<T extends { msisdn: string; status?: string; category?: string; reservedForQid?: string }>(pool: readonly T[], idNumber: string | undefined): { held: boolean; allocate?: T } {
+  if (pool.some((n) => isHeldForCustomer(n, idNumber))) return { held: true };
+  return { held: false, allocate: autoAllocatedFreeNumber(pool as never) as T | undefined };
+}
 
 /** A Fixed Line Number the system allocated (none was reserved for the customer): Continue passes over Number Selection, which the agent can still open to view or change it. */
 export const isFixedNumberAutoAllocated = (values: Record<string, unknown>): boolean => values.msisdnSource === 'auto' && Boolean(values.msisdn);

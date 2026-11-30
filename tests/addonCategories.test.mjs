@@ -144,14 +144,14 @@ test('the chosen add-ons are counted per category, across both filters', () => {
 test('the Add-ons page mounts the picker with the category tabs, and under them the selected category in two counted columns: Paid Addons, Free Addons', () => {
   const picker = fs.readFileSync('src/capabilities/AddonsSelection/AddonsPicker.tsx', 'utf8');
   assert.match(picker, /<TabStrip[\s\S]*tabs\.map/);
-  assert.match(picker, /\[\.\.\.\(homeTabs \?\? ADDON_CATEGORIES\), FREQUENTLY_USED_TAB\]/);
+  assert.match(picker, /\[\.\.\.\(homeTabs \? homeTabs\.filter\(\(c\) => addons\.some\(\(a\) => categoryOf\(a\) === c\)\) : ADDON_CATEGORIES\), FREQUENTLY_USED_TAB\]/);
   assert.match(picker, /categoryOf\(a\) === activeTab && isFreeAddon\(a\)/);
   // The home Add-ons page is opt-in: IPTV, Mesh, Speed Booster, Voice, with Paid and Free under each.
   assert.match(fs.readFileSync('src/engines/addonCategories.ts', 'utf8'), /HOME_ADDON_TABS = \['IPTV', 'Mesh', 'Speed Booster', 'Voice'\]/);
   assert.match(picker, /inTab\('paid'\)/);
   assert.match(picker, /inTab\('free'\)/);
   assert.ok(picker.indexOf("'Paid Addons'") < picker.indexOf("'Free Addons'"), 'Paid on the left, free on the right');
-  assert.match(picker, /\{list\.length\}/);
+  assert.match(picker, /\{list\.length \+ \(kind === .free. && freeFirst \? 1 : 0\)\}/);
   assert.match(picker, /md:grid-cols-2/);
   // The Addons page of the Add-Ons capability asks for it (the same page Add Add-On shows).
   assert.match(fs.readFileSync('src/capabilities/AddonsSelection/PostpaidAddonsStep.tsx', 'utf8'), /categorized/);
@@ -339,14 +339,22 @@ test('Frequently Used is the last tab and lists only add-ons whose record says s
   assert.equal(m.FREQUENTLY_USED_TAB, 'Frequently Used');
   assert.ok(!m.ADDON_CATEGORIES.includes(m.FREQUENTLY_USED_TAB), 'it is a view, not a category an add-on is filed under');
   // The independent expectation: the add-ons the business has named, and who they are frequently used for.
-  const STATED = { 'PROD-172': { nationalities: ['Indian'] } };
-  const withBlock = Object.fromEntries(addons.filter((a) => a.frequentlyUsedFor).map((a) => [a.productId, a.frequentlyUsedFor]));
+  // (2026-11-29 demo data: one representative per category is stated for every customer, so the tab spans every category.)
+  const ALL = { allCustomers: true };
+  const STATED = { 'PROD-160': ALL, 'PROD-167': ALL, 'PROD-171': ALL, 'PROD-172': { nationalities: ['Indian'] }, 'PROD-178': ALL, 'PROD-256': ALL, 'PROD-257': ALL };
+  const withBlock = Object.fromEntries(allAddons.filter((a) => a.frequentlyUsedFor).map((a) => [a.productId, a.frequentlyUsedFor]));
   assert.deepEqual(withBlock, STATED);
-  const indian = addons.filter((a) => m.isFrequentlyUsed(a, { nationality: 'Indian', planId: 'PROD-104' })).map((a) => a.productId);
-  assert.deepEqual(indian, ['PROD-172']);
+  const indian = allAddons.filter((a) => m.isFrequentlyUsed(a, { nationality: 'Indian', planId: 'PROD-104' })).map((a) => a.productId);
+  assert.deepEqual(indian, ['PROD-160', 'PROD-167', 'PROD-171', 'PROD-172', 'PROD-178', 'PROD-256', 'PROD-257']);
   // The other country add-ons are NOT assumed to suit their nationalities until the business states it.
-  for (const nat of ['Pakistani', 'Filipino', 'Bangladeshi', 'Egyptian', 'Qatari']) assert.deepEqual(addons.filter((a) => m.isFrequentlyUsed(a, { nationality: nat })).map((a) => a.productId), [], nat);
-  assert.deepEqual(addons.filter((a) => m.isFrequentlyUsed(a, {})).map((a) => a.productId), [], 'an unknown nationality satisfies nothing');
+  const everyone = ['PROD-160', 'PROD-167', 'PROD-171', 'PROD-178', 'PROD-256', 'PROD-257'];
+  for (const nat of ['Pakistani', 'Filipino', 'Bangladeshi', 'Egyptian', 'Qatari']) assert.deepEqual(allAddons.filter((a) => m.isFrequentlyUsed(a, { nationality: nat })).map((a) => a.productId), everyone, nat);
+  assert.deepEqual(allAddons.filter((a) => m.isFrequentlyUsed(a, {})).map((a) => a.productId), everyone, 'an unknown nationality satisfies only what is stated for everyone');
+  // One representative per category, and a customer-specific statement is preferred to one stated for everyone (International: India Booster for an Indian customer, else International Booster).
+  const pick = (nat) => m.representativePerCategory(allAddons.filter((a) => m.isFrequentlyUsed(a, { nationality: nat })), m.addonCategoryOf);
+  assert.deepEqual(pick('Pakistani').map((a) => m.addonCategoryOf(a)).sort(), [...m.ADDON_CATEGORIES].sort(), 'every category once');
+  assert.equal(pick('Indian').find((a) => m.addonCategoryOf(a) === 'International').productId, 'PROD-172');
+  assert.equal(pick('Pakistani').find((a) => m.addonCategoryOf(a) === 'International').productId, 'PROD-171');
 });
 
 test('every condition present must hold; an empty or absent block never matches', () => {
@@ -363,7 +371,7 @@ test('every condition present must hold; an empty or absent block never matches'
 
 test('the picker always shows the Frequently Used tab, and says so when nothing matches the customer', () => {
   const picker = fs.readFileSync('src/capabilities/AddonsSelection/AddonsPicker.tsx', 'utf8');
-  assert.match(picker, /const tabs: string\[\] = \[\.\.\.\(homeTabs \?\? ADDON_CATEGORIES\), FREQUENTLY_USED_TAB\]/);
+  assert.match(picker, /const tabs: string\[\] = \[\.\.\.\(homeTabs \? homeTabs\.filter\(\(c\) => addons\.some\(\(a\) => categoryOf\(a\) === c\)\) : ADDON_CATEGORIES\), FREQUENTLY_USED_TAB\]/);
   assert.match(picker, /No frequently used add-ons for this customer/);
 });
 
@@ -390,7 +398,7 @@ test('every home add-on states its lock-in in months (0: none), free ones have n
     if (r.price === 0) assert.equal(r.lockInMonths, 0, `${r.addonDiscountId}: a free add-on has no lock-in`);
   }
   assert.ok(rows.some((r) => r.lockInMonths > 0) && rows.some((r) => r.price > 0 && r.lockInMonths === 0));
-  assert.match(fs.readFileSync('src/capabilities/AddonsSelection/AddonsPicker.tsx', 'utf8'), /homeTabs && a\.lockInMonths !== undefined/);
+  assert.match(fs.readFileSync('src/capabilities/AddonsSelection/AddonsPicker.tsx', 'utf8'), /homeTabs && !isFreeAddon\(a\) && a\.addonCategory !== 'Voice' && a\.lockInMonths !== undefined/);
 });
 
 test('only the home Speed Booster offers fixed terms (1, 2, 3, 6 months) in place of a one-time option; no other add-on carries term options', () => {
@@ -403,4 +411,48 @@ test('only the home Speed Booster offers fixed terms (1, 2, 3, 6 months) in plac
   }
   const picker = fs.readFileSync('src/capabilities/AddonsSelection/AddonsPicker.tsx', 'utf8');
   assert.match(picker, /homeTabs && listed\.termOptions/);
+});
+
+test('free add-ons of a home plan go on the order by default: all of them, IPTV only when the plan includes it, one per exclusive group', () => {
+  const rows = [
+    { id: 1, addonCategory: 'Speed Booster' }, { id: 2, addonCategory: 'Voice' }, { id: 3, addonCategory: 'Mesh' }, { id: 4 },
+    { id: 5, addonCategory: 'IPTV' }, { id: 6, addonCategory: 'IPTV', exclusiveGroup: 'home-iptv-bundle' }, { id: 7, addonCategory: 'IPTV', exclusiveGroup: 'home-iptv-bundle' },
+  ];
+  const ids = (iptv) => m.defaultedFree(rows, iptv).map((r) => r.id);
+  // Dual Play / FWA: IPTV is switched on first, so nothing of it is defaulted.
+  assert.deepEqual(ids(false), [1, 2, 3, 4]);
+  // Triple Play includes IPTV: its free add-ons are defaulted, and of the alternatives (one group) only the first.
+  assert.deepEqual(ids(true), [1, 2, 3, 4, 5, 6]);
+  // Nothing is lost: defaulted plus left-out is the whole list.
+  assert.equal(ids(true).length + rows.filter((r) => !ids(true).includes(r.id)).length, rows.length);
+});
+
+test('the Frequently Used tab is an aggregated view on the home and postpaid Add-ons pages: one paid add-on per category, each naming its category, one selection shared with the category tab', async () => {
+  const fs = await import('node:fs');
+  const src = fs.readFileSync('src/capabilities/AddonsSelection/AddonsPicker.tsx', 'utf8');
+  assert.match(src, /const aggregated = activeTab === FREQUENTLY_USED_TAB;/);
+  assert.match(src, /const free = useTabs && !aggregated \? /);
+  assert.match(src, /\{aggregated && categoryOf\(a\) && <span className=\{`badge \$\{CATEGORY_TAG\[categoryOf\(a\)\] \?\? 'badge-filled-neutral'\} mb-1`\}>\{categoryOf\(a\)\}<\/span>\}/);
+  assert.match(src, /representativePerCategory\(addons\.filter\(\(a\) => isFrequentlyUsed\(a, eligibilityContext\) && !isFreeAddon\(a\)\), categoryOf\)/);
+  // Within a page's categories (home's four; postpaid's six, 'Others' keeping the neutral tag) no two share a colour.
+  const map = src.match(/const CATEGORY_TAG[\s\S]*?\n\};/)[0];
+  const colour = (c) => map.match(new RegExp(`['"]?${c}['"]?: 'badge-tag-(\\w+)'`))?.[1];
+  for (const page of [m.HOME_ADDON_TABS, m.ADDON_CATEGORIES.filter((c) => c !== 'Others')]) {
+    const tags = page.map(colour);
+    assert.ok(tags.every(Boolean) && new Set(tags).size === tags.length, `distinct colours: ${page}`);
+  }
+  // The same cards and the same selectedIds as the category tab: nothing is copied, so a choice made here is the choice there.
+  assert.match(src, /frequent\.filter\(\(a\) => isFreeAddon\(a\) === \(pricing === 'free'\)\)/);
+});
+
+test('of several free alternatives in an exclusive group, the one marked defaultSelected goes on the order, not merely the first', () => {
+  const rows = [
+    { id: 1, addonCategory: 'IPTV', exclusiveGroup: 'g' }, { id: 2, addonCategory: 'IPTV', exclusiveGroup: 'g', defaultSelected: true }, { id: 3, addonCategory: 'IPTV', exclusiveGroup: 'g' },
+    { id: 4, addonCategory: 'Mesh' },
+  ];
+  assert.deepEqual(m.defaultedFree(rows, true).map((r) => r.id), [2, 4]);
+  assert.deepEqual(m.defaultedFree(rows.map(({ defaultSelected: _d, ...r }) => r), true).map((r) => r.id), [1, 4], 'with none marked, the first');
+  assert.deepEqual(m.defaultedFree(rows, false).map((r) => r.id), [4], 'IPTV is not defaulted unless the plan includes it');
+  const osn = JSON.parse(fs.readFileSync('public/mock-data/addons-discounts.json', 'utf8')).filter((a) => a.addonCategory === 'IPTV' && a.defaultSelected);
+  assert.ok(osn.length > 0 && osn.every((a) => a.name === 'OSNTV Lite Pack Free' && a.price === 0), 'only OSNTV Lite Pack Free is marked');
 });

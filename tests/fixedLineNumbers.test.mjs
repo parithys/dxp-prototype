@@ -97,3 +97,45 @@ test('a number reserved for the customer is not replaced by an allocation: the s
   assert.doesNotMatch(view, /Select a Fixed Line Number/, 'no heading or description above the tabs when a number is reserved');
   assert.match(view, /\{!showHeldPicker && \(/);
 });
+
+test('Number Selection is conditional: only a customer with a number reserved for them is shown the page; every other customer is given the first Free number and the page is passed over', () => {
+  const held = pool.filter((n) => n.status === 'Reserved' && n.reservedForQid);
+  assert.ok(held.length > 0);
+  // Every holder: the page is shown and nothing is allocated (and their number is never handed to anyone else).
+  for (const h of held) {
+    const d = model.numberDecisionFor(pool, h.reservedForQid);
+    assert.deepEqual([d.held, d.allocate], [true, undefined], h.reservedForQid);
+  }
+  // Everyone else, including no ID yet: the first Free number, which is never a held, blocked or already-allocated one.
+  const first = alloc.autoAllocatedFreeNumber(pool);
+  for (const id of ['29000000000001', 'nobody', undefined, '']) {
+    const d = model.numberDecisionFor(pool, id);
+    assert.equal(d.held, false, String(id));
+    assert.equal(d.allocate.msisdn, first.msisdn, String(id));
+    assert.equal(first.status, 'AVAILABLE');
+  }
+  // Conservation: with the Free pool empty and nothing held there is no number to allocate, so the page is shown to choose.
+  assert.deepEqual(model.numberDecisionFor(pool.filter((n) => n.status !== 'AVAILABLE'), 'nobody'), { held: false, allocate: undefined });
+  assert.equal(model.isHeldForCustomer({ status: 'Reserved', reservedForQid: 'A' }, undefined), false, 'no ID, no holder');
+});
+
+test('prototype assumption: no customer has a reserved number, so the lookup uses no ID; without the assumption the customer\'s own ID is looked up (the journey stays conditional)', () => {
+  assert.equal(model.ASSUME_NO_RESERVED_NUMBER, true, 'on by default (the demo build)');
+  assert.equal(model.reservationLookupId('29000000000001'), undefined);
+  const holder = pool.find((n) => n.status === 'Reserved' && n.reservedForQid);
+  assert.equal(model.numberDecisionFor(pool, model.reservationLookupId(holder.reservedForQid)).held, false, 'the holder is passed over under the assumption');
+  assert.equal(model.numberDecisionFor(pool, holder.reservedForQid).held, true, 'the rule itself is unchanged');
+  const src = fs.readFileSync('src/modules/fixed-line-fibre/fixedActivation/fixedActivationModel.ts', 'utf8');
+  assert.match(src, /ASSUME_NO_RESERVED_NUMBER \? undefined : idNumber/);
+});
+
+test('the step passes itself over from a background allocator, never by drawing the page first', async () => {
+  const steps = await load('/src/modules/fixed-line-fibre/fixedActivation/fixedSteps.tsx');
+  const step = steps.fixedLineSteps().find((s) => s.key === 'number');
+  assert.equal(typeof step.headless, 'function', 'the allocator runs while the step is still ahead');
+  assert.equal(step.autoPass({ msisdn: '+97444000001', msisdnSource: 'auto' }), true);
+  assert.equal(step.autoPass({}), false, 'nothing allocated (a holder, or not yet known): the page is shown');
+  const views = fs.readFileSync('src/modules/fixed-line-fibre/fixedActivation/FixedStepViews.tsx', 'utf8');
+  assert.match(views, /export function FixedNumberAllocator/);
+  assert.match(views, /if \(msisdn \|\| !idNumber\) return;/, 'only once the customer is identified and the order has no number');
+});

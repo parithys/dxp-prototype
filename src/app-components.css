@@ -169,9 +169,9 @@
   }
   /* Demo-only text links (the shortcuts that fill a form or start a simulation) and their "Demo:" label: the info purple, as plain links, so a demo control reads as one wherever it appears. The element
      also carries the .demo-only marker, which hides it when demo content is switched off. */
-  /* A page's content column when a rail (the Journey Summary) stands beside it: takes the room the rail leaves, with the page's own side and bottom padding. */
+  /* A page's content column when a rail (the Journey Summary) stands beside it: takes the room the rail leaves, with the same 32px of air above as the rail has (my-8), so the two tops are level, and the page's own side and bottom padding. */
   .page-beside-rail {
-    @apply min-w-0 flex-1 px-8 pb-8;
+    @apply min-w-0 flex-1 p-8;
   }
   .demo-link {
     @apply text-[var(--info)] hover:underline;
@@ -521,6 +521,10 @@
   }
   .card-row-button {
     @apply hover:bg-[var(--field-card-hover-bg)];
+  }
+  /* The bordered icon button that raises a lead (Interested): on hover its fill turns a teal wash stronger than the pale teal of a hovered / selected card it sits on (which would hide the change) and its border the fields' focus border. */
+  .btn-icon-bordered.btn-icon-interested {
+    @apply transition-colors hover:enabled:bg-[color-mix(in_oklab,var(--bg),var(--link)_30%)] hover:enabled:border-[var(--field-focus-border)];
   }
   .nav-icon-tile {
     @apply flex shrink-0 items-center justify-center w-9 h-9 rounded-[var(--radius-sm)];
@@ -1033,13 +1037,6 @@
   .option-row-aside {
     @apply py-3 pr-3 pl-[calc(var(--space-unit)*21)] sm:pl-[calc(var(--space-unit)*24)];
   }
-  /* A short list of label / value rows (the Wi-Fi Extenders' Free / Chargeable split): a separator above the first row and below every row, in the card border colour so it shows on a tinted card. */
-  .rows-rule {
-    @apply border-t border-[var(--field-card-border)];
-  }
-  .rows-rule > div {
-    @apply border-b border-[var(--field-card-border)] py-2;
-  }
   .aside-value {
     @apply min-w-0 max-w-[50%] shrink-0 text-right;
   }
@@ -1152,11 +1149,31 @@
   .line-value {
     @apply block text-fg font-medium truncate;
   }
-  .pill-option {
-    @apply px-3 py-1.5 rounded-[var(--radius-pill)] border text-[length:var(--fs-body)];
+  /* A date field kept only for its calendar: the field itself is not shown (zero height, invisible) while its calendar opens as usual under the button that drives it, aligned to the right. */
+  .date-picker-proxy [class*="field-wrap"],
+  .date-picker-proxy label {
+    @apply h-0 overflow-hidden opacity-0 pointer-events-none border-0;
+  }
+  .date-picker-proxy-field {
+    @apply absolute right-0 top-full w-72 h-0;
+  }
+  /* The hidden field takes no room, so its calendar opens right under the button. */
+  .date-picker-proxy-field > div {
+    @apply h-0;
+  }
+  /* The Earliest chip is a button: the soft chip with a hover wash. */
+  .chip-action {
+    @apply cursor-pointer transition-colors hover:bg-[var(--field-card-hover-bg)] focus-visible:shadow-[var(--focus-ring)] focus:outline-none;
   }
   .calendar-grid {
     @apply grid grid-cols-4 sm:grid-cols-7 gap-3;
+  }
+  /* The date strip with its arrows beside it: the arrows run the full height of the date cards. */
+  .date-strip {
+    @apply flex items-stretch gap-3;
+  }
+  .date-strip-arrow {
+    @apply h-auto w-10 shrink-0 self-stretch rounded-[var(--radius-card)];
   }
   .option-cell {
     @apply relative rounded-[var(--radius-card)] border px-2 py-3 text-center;
@@ -1457,9 +1474,9 @@
   .panel-body {
     @apply empty:hidden;
   }
-  /* The larger glyph of a row card whose copy can wrap (an add-on): top-aligned, so it stays beside the first line. */
+  /* The larger glyph of a row card whose copy can wrap (an add-on): top-aligned, so it stays beside the first line. Its tile is the soft teal of the detail icons, not the near-white --surface, so it reads against the card. */
   .option-glyph-lg {
-    @apply size-14 self-start items-center justify-center;
+    @apply size-14 self-start items-center justify-center bg-[var(--detail-icon-tile-bg)];
   }
   .start-card {
     @apply flex flex-col gap-3 items-start p-5 text-left;

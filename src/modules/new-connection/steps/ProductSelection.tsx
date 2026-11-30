@@ -1,7 +1,7 @@
 import { InstallationReadiness } from '../../fixed-line-fibre/fixedActivation/FixedStepViews';
 import { CARD_IDLE, CARD_SELECTED, SelectedTick, CrossSalesStep, journeyLabel } from '../../../capabilities';
 import type { CrossSalesValue, GuidedContactValue, Offer } from '../../../capabilities';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import type { NavigateFunction } from '../../../lib/router';
 
 import { notificationActions } from '../../../stores/notificationSlice';
@@ -22,6 +22,8 @@ import { store } from '../../../stores/store';
 
 /** The journeys New Home Connection's offers page continues in itself: the home ones (the others, postpaid and MNP, open their own journey). */
 const HOME_OFFER_JOURNEYS: readonly ServiceJourney[] = ['new-fixed-line', 'new-fwa'];
+// One array for every render: CrossSalesStep reloads its offers whenever this changes, so a fresh array each render reloaded them (and reset the decision) after the agent had already chosen one.
+const NEW_CONNECTION_OFFER_JOURNEYS: readonly ServiceJourney[] = IN_JOURNEY_OFFERS.filter((j) => j !== 'new-prepaid');
 
 /** What the product step needs from the journey. */
 
@@ -89,7 +91,17 @@ export function ProductSelection({
   // quiet. The flag is cleared as it fires, so coming Back to this page later never skips it again.
   // An offer the agent selected (Select Offer) also goes on when its eligibility routes the order for approval: the routing is shown on this page
   // and the order is held when it is submitted, and there is no Continue here to go on with.
-  const advance = values.productPreselected === true && Boolean(product) && (values.advanceOnApproval === true ? productEligibilityClear(values, { requireHomeKind: homeJourney }) : clearAndQuiet(values, { requireHomeKind: homeJourney }));
+  // Any accepted New Home offer - one carried in from New Connection, or one chosen on this page (Check RFS) - has its plan settled in the background (its credit check) while this page passes through: moving on before that is read would land on a page that is skipped a moment later (Offers & Plans, once the
+  // check passes), and the journey would then open on Add-ons - which are passed over - instead of the step after them.
+  // It never waits for good: an offer whose plan is not settled here (nothing to check) moves on after a moment, so Select Offer is never left doing nothing.
+  const waitsForOfferPlan = homeJourney && crossSales?.decision === 'accepted' && (!values.productId || values.creditCheckPass === undefined);
+  const [waitedForPlan, setWaitedForPlan] = useState(false);
+  useEffect(() => {
+    if (!waitsForOfferPlan) return;
+    const t = window.setTimeout(() => setWaitedForPlan(true), 2500);
+    return () => window.clearTimeout(t);
+  }, [waitsForOfferPlan]);
+  const advance = values.productPreselected === true && Boolean(product) && (!waitsForOfferPlan || waitedForPlan) && (values.advanceOnApproval === true ? productEligibilityClear(values, { requireHomeKind: homeJourney }) : clearAndQuiet(values, { requireHomeKind: homeJourney }));
   useEffect(() => {
     if (!advance || new URLSearchParams(window.location.search).get('mirror') === '1') return;
     // A Recommended Offer moves on at once, so the ID type's approval (judged now the journey is known) cannot be read on this page: the page it lands on says it.
@@ -142,7 +154,7 @@ export function ProductSelection({
             setValue('productPreselected', true);
           }}
           // Recommended Offers lists postpaid-side offers only (postpaid, fixed line, MNP ...): a New Prepaid pack is chosen on the prepaid journey's own Offers & Plans page.
-          journey={offersOnly ? HOME_OFFER_JOURNEYS : IN_JOURNEY_OFFERS.filter((j) => j !== 'new-prepaid')}
+          journey={offersOnly ? HOME_OFFER_JOURNEYS : NEW_CONNECTION_OFFER_JOURNEYS}
           homeFit={offersOnly && rfs ? (o) => o.serviceJourney === offerJourneyOfRfs(rfs.service) : undefined}
           // Every customer, new or existing, sees every offer type, topped up with the standard offers.
           showAllOfferTypes
